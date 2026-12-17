@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, getPage, type Lang } from '../../lib/data';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const { meta, html } = getPage(lang, 'law');
+---
+<Base lang={lang} title={meta.title} path="law/">
+  <article>
+    <h1>{meta.title}</h1>
+    <Fragment set:html={html} />
+  </article>
+</Base>

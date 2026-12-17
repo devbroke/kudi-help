@@ -1,0 +1,46 @@
+# Подписи для значений из orgs.yaml на трёх языках.
+# Грузинский текст — черновик, нужна вычитка носителем языка.
+
+cities:
+  tbilisi: { ru: Тбилиси, en: Tbilisi, ka: თბილისი }
+  batumi: { ru: Батуми, en: Batumi, ka: ბათუმი }
+  kutaisi: { ru: Кутаиси, en: Kutaisi, ka: ქუთაისი }
+  zugdidi: { ru: Зугдиди, en: Zugdidi, ka: ზუგდიდი }
+  rustavi: { ru: Рустави, en: Rustavi, ka: რუსთავი }
+  gori: { ru: Гори, en: Gori, ka: გორი }
+  all: { ru: Вся Грузия, en: All of Georgia, ka: მთელი საქართველო }
+
+species:
+  dog: { ru: Собаки, en: Dogs, ka: ძაღლები }
+  cat: { ru: Кошки, en: Cats, ka: კატები }
+
+services:
+  rescue: { ru: Спасение, en: Rescue, ka: გადარჩენა }
+  vet: { ru: Лечение, en: Vet care, ka: მკურნალობა }
+  sterilization: { ru: Стерилизация, en: Sterilization, ka: სტერილიზაცია }
+  shelter: { ru: Приют, en: Shelter, ka: თავშესაფარი }
+  foster: { ru: Передержка, en: Foster, ka: დროებითი მოვლა }
+  adoption: { ru: Пристройство, en: Adoption, ka: გაშვილება }
+  abroad_adoption: { ru: Пристройство за рубеж, en: Adoption abroad, ka: გაშვილება საზღვარგარეთ }
+  lost_found: { ru: Потеряшки, en: Lost & found, ka: დაკარგული და ნაპოვნი }
+  legal: { ru: Правовая помощь, en: Legal help, ka: იურიდიული დახმარება }
+  documentation: { ru: Документирование, en: Documentation, ka: დოკუმენტირება }
+  food: { ru: Корм, en: Food, ka: საკვები }
+
+# Какие услуги подходят под каждую ситуацию из бота.
+situations:
+  injured:
+    label: { ru: Животное ранено или болеет, en: Injured or sick animal, ka: ცხოველი დაშავებულია ან ავადაა }
+    services: [rescue, vet]
+  babies:
+    label: { ru: Котята или щенки, беременная самка, en: Kittens/puppies or a pregnant female, ka: კნუტები ან ლეკვები, მაკე ცხოველი }
+    services: [rescue, foster, sterilization]
+  sterilize:
+    label: { ru: Нужна стерилизация, en: Needs sterilization, ka: საჭიროა სტერილიზაცია }
+    services: [sterilization]
+  adopt:
+    label: { ru: Хочу взять или пристроить животное, en: Adopt or rehome an animal, ka: მინდა ავიყვანო ან გავაშვილო }
+    services: [adoption, abroad_adoption, foster]
+  capture:
+    label: { ru: Вижу отлов или животное пропало после отлова, en: Witnessed a capture or an animal vanished after one, ka: ვხედავ დაჭერას ან ცხოველი გაქრა დაჭერის შემდეგ }
+    services: [documentation, legal]

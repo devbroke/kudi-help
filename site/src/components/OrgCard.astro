@@ -1,0 +1,36 @@
+---
+import type { Org, Labels, Lang } from '../lib/data';
+import { UI } from '../lib/i18n';
+
+interface Props { org: Org; lang: Lang; labels: Labels }
+const { org, lang, labels } = Astro.props;
+const t = UI[lang];
+const contactNames = { website: 'Web', telegram: 'Telegram', facebook: 'Facebook', instagram: 'Instagram' } as const;
+const tag = (group: keyof Labels, v: string) => labels[group][v]?.[lang] ?? v;
+---
+<article
+  class="org"
+  data-org={org.id}
+  data-cities={org.cities.join(' ')}
+  data-species={org.species.join(' ')}
+  data-services={org.services.join(' ')}
+>
+  <h2>{org.name}</h2>
+  <p class="meta">
+    {org.cities.map((c) => tag('cities', c)).join(', ')} · {org.species.map((s) => tag('species', s)).join(', ')}
+  </p>
+  <p>{org.description[lang]}</p>
+  <ul class="tags">{org.services.map((s) => <li>{tag('services', s)}</li>)}</ul>
+  <p><strong>{t.howToRequest}:</strong> {org.intake[lang]}</p>
+  <p class="links">
+    {Object.entries(org.contacts).map(([k, url]) => (
+      <a href={url} rel="noopener noreferrer">{contactNames[k as keyof typeof contactNames] ?? k}</a>
+    ))}
+    {org.extra_links?.map((l) => <a href={l.url} rel="noopener noreferrer">{l.label}</a>)}
+    {org.donate && <a class="donate" href={org.donate} rel="noopener noreferrer">{t.donate}</a>}
+  </p>
+  <p class="small">
+    {!org.consent && <span class="warn">{t.unverified}. </span>}
+    {t.checked}: {org.checked}
+  </p>
+</article>

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import OrgCard from '../../components/OrgCard.astro';
+import { LANGS, getOrgs, getLabels, type Lang } from '../../lib/data';
+import { UI, CONTRIBUTE_URL } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const orgs = getOrgs();
+const labels = getLabels();
+const used = (key: 'cities' | 'species' | 'services') =>
+  [...new Set(orgs.flatMap((o) => o[key]))].sort();
+const filters = [
+  { key: 'cities', name: 'city', title: t.city },
+  { key: 'species', name: 'species', title: t.species },
+  { key: 'services', name: 'service', title: t.service },
+] as const;
+---
+<Base lang={lang} path="">
+  <p class="lead">{t.tagline}</p>
+  <form class="filters" id="filters">
+    {filters.map((f) => (
+      <label>
+        {f.title}
+        <select name={f.name}>
+          <option value="">{t.any}</option>
+          {used(f.key).map((v) => <option value={v}>{labels[f.key][v]?.[lang] ?? v}</option>)}
+        </select>
+      </label>
+    ))}
+  </form>
+  <section id="orgs">
+    {orgs.map((o) => <OrgCard org={o} lang={lang} labels={labels} />)}
+  </section>
+  <p id="empty" hidden>{t.noResults}</p>
+  {CONTRIBUTE_URL && <p><a href={CONTRIBUTE_URL}>{t.addOrg}</a></p>}
+
+  <script is:inline>
+    // Фильтрация без запросов к серверу: всё уже на странице.
+    const form = document.getElementById('filters');
+    const cards = [...document.querySelectorAll('[data-org]')];
+    const empty = document.getElementById('empty');
+    form.addEventListener('change', () => {
+      const f = Object.fromEntries(new FormData(form));
+      let shown = 0;
+      for (const c of cards) {
+        const ok =
+          (!f.city || c.dataset.cities.split(' ').some((x) => x === f.city || x === 'all')) &&
+          (!f.species || c.dataset.species.split(' ').includes(f.species)) &&
+          (!f.service || c.dataset.services.split(' ').includes(f.service));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      empty.hidden = shown > 0;
+    });
+  </script>
+</Base>

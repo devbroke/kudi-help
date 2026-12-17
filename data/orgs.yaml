@@ -1,0 +1,162 @@
+# Справочник организаций. Единый источник данных для сайта и бота.
+#
+# Правила:
+#  - Публикуем только то, что организация сама публикует или явно разрешила.
+#  - Никаких адресов уличных животных, мест кормления и личных телефонов волонтёров.
+#  - consent: false означает, что организация ещё не подтвердила карточку.
+#    Такие карточки показываются с пометкой «не подтверждено».
+#  - checked: дата последней проверки контактов (YYYY-MM-DD).
+#
+# Допустимые значения:
+#   cities:   tbilisi, batumi, kutaisi, zugdidi, rustavi, gori, all
+#   species:  dog, cat
+#   services: rescue, vet, sterilization, shelter, foster, adoption,
+#             lost_found, legal, documentation, food, abroad_adoption
+
+- id: catebi
+  name: Catebi
+  cities: [tbilisi]
+  species: [cat]
+  services: [sterilization, adoption, foster, rescue]
+  languages: [ru, en]
+  description:
+    ru: Стерилизация уличных кошек (отлов — стерилизация — возврат), восстановление после операции, пристройство через каталог Catbook.
+    en: Trap-neuter-return for street cats, post-surgery recovery, adoption via the Catbook catalogue.
+    ka: ქუჩის კატების სტერილიზაცია (დაჭერა — სტერილიზაცია — დაბრუნება), პოსტოპერაციული მოვლა, გაშვილება Catbook-ის კატალოგით.
+  intake:
+    ru: Запись на стерилизацию — форма на сайте. Срочные случаи — через Telegram-чат.
+    en: Sterilization sign-up via the form on the website. Urgent cases via the Telegram chat.
+    ka: სტერილიზაციაზე ჩაწერა — ფორმა ვებგვერდზე. სასწრაფო შემთხვევები — Telegram-ჩატში.
+  contacts:
+    website: https://catebi.ge/
+    telegram: https://t.me/+6Rdo40SkplBhNmQ0
+    instagram: https://www.instagram.com/catebi_tbilisi/
+    facebook: https://www.facebook.com/CatebiTbilisi
+  extra_links:
+    - label: Catbook
+      url: https://t.me/catbookcatebi
+  donate: https://catebi.ge/
+  consent: false
+  checked: 2026-12-17
+
+- id: dog-organization-georgia
+  name: Dog Organization Georgia (D.O.G.)
+  cities: [tbilisi]
+  species: [dog]
+  services: [shelter, sterilization, adoption, abroad_adoption, foster]
+  languages: [ka, en]
+  description:
+    ru: Приют без эвтаназии, уход за дворовыми собаками, стерилизация и вакцинация, пристройство в Грузии и за рубежом, небольшие гранты опекунам.
+    en: No-kill shelter, care for community dogs, neuter and vaccination, adoption in Georgia and abroad, small grants for caretakers.
+    ka: თავშესაფარი ევთანაზიის გარეშე, ეზოს ძაღლების მოვლა, სტერილიზაცია და ვაქცინაცია, გაშვილება საქართველოში და საზღვარგარეთ.
+  intake:
+    ru: Каталог собак и анкета на сайте, связь через Facebook.
+    en: Dog catalogue and application form on the website, contact via Facebook.
+    ka: ძაღლების კატალოგი და განაცხადის ფორმა ვებგვერდზე, კავშირი Facebook-ით.
+  contacts:
+    website: https://dog.org.ge/
+    facebook: https://facebook.com/dogorggeo
+    instagram: https://instagram.com/dog.org.ge/
+  donate: https://www.teaming.net/dogorganizationgeorgia
+  consent: false
+  checked: 2026-12-17
+
+- id: animal-project
+  name: Animal Project
+  cities: [tbilisi]
+  species: [dog, cat]
+  services: [rescue, food, vet, documentation, legal]
+  languages: [ka]
+  description:
+    ru: Помощь тем, кто спасает животных — лечение, корм, будки; работа над законодательством; сбор данных об исчезнувших собаках.
+    en: Supports rescuers with treatment, food and shelters; legislative advocacy; collects data on missing dogs.
+    ka: ეხმარება ცხოველების გადამრჩენლებს — მკურნალობა, საკვები, სახლები; კანონმდებლობაზე მუშაობა.
+  intake:
+    ru: Через страницу в Facebook.
+    en: Via the Facebook page.
+    ka: Facebook-გვერდის მეშვეობით.
+  contacts:
+    facebook: https://www.facebook.com/animalprojectgeorgia
+  consent: false
+  checked: 2026-12-17
+
+- id: zero-strays-georgia
+  name: Zero Strays Georgia
+  cities: [zugdidi]
+  species: [dog, cat]
+  services: [foster, vet, abroad_adoption, documentation]
+  languages: [en, ka]
+  description:
+    ru: Передержка, лечение, пристройство в Европу и Северную Америку; документирует исчезновения собак в 2026 году.
+    en: Fostering, treatment, adoption to Europe and North America; documents disappearances of dogs in 2026.
+    ka: დროებითი მოვლა, მკურნალობა, გაშვილება ევროპასა და ჩრდილოეთ ამერიკაში.
+  intake:
+    ru: Форма «Adopt a stray» на сайте.
+    en: “Adopt a stray” form on the website.
+    ka: ფორმა „Adopt a stray“ ვებგვერდზე.
+  contacts:
+    website: https://www.zerostraysgeorgia.org/
+    facebook: https://facebook.com/zerostraysgeorgia
+    instagram: https://instagram.com/zerostraysgeorgia
+  donate: https://www.gofundme.com/f/support-zero-strays-georgia
+  consent: false
+  checked: 2026-12-17
+
+- id: georgian-cat-lovers-club
+  name: Georgian Cat Lovers Club
+  cities: [tbilisi]
+  species: [cat]
+  services: [sterilization, vet, adoption]
+  languages: [ka, en]
+  description:
+    ru: Стерилизация и вакцинация кошек, лечение, пристройство, помощь малоимущим владельцам.
+    en: Cat neuter and vaccination, treatment, adoption, help for low-income owners.
+    ka: კატების სტერილიზაცია და ვაქცინაცია, მკურნალობა, გაშვილება.
+  intake:
+    ru: Через Facebook.
+    en: Via Facebook.
+    ka: Facebook-ის მეშვეობით.
+  contacts:
+    facebook: https://www.facebook.com/geocatclub/
+  consent: false
+  checked: 2026-12-17
+
+- id: dogcat-batumi
+  name: DogCat Batumi
+  cities: [batumi]
+  species: [dog, cat]
+  services: [rescue, adoption]
+  languages: [ru]
+  description:
+    ru: Спасение и пристройство собак и кошек в Батуми.
+    en: Rescue and adoption of dogs and cats in Batumi.
+    ka: ძაღლებისა და კატების გადარჩენა და გაშვილება ბათუმში.
+  intake:
+    ru: Через Telegram.
+    en: Via Telegram.
+    ka: Telegram-ის მეშვეობით.
+  contacts:
+    website: https://dogcatbatumi.tilda.ws
+    telegram: https://t.me/dogcat_batumi
+    instagram: https://instagram.com/dogcat_batumi
+  consent: false
+  checked: 2026-12-17
+
+- id: mayhew-georgia
+  name: Mayhew Georgia
+  cities: [tbilisi]
+  species: [dog]
+  services: [sterilization, vet]
+  languages: [ka, en]
+  description:
+    ru: Стерилизация и вакцинация собак, живущих на улице; ветеринарная клиника.
+    en: Neutering and vaccination of free-roaming dogs; veterinary clinic.
+    ka: ქუჩაში მცხოვრები ძაღლების სტერილიზაცია და ვაქცინაცია; ვეტკლინიკა.
+  intake:
+    ru: Через сайт.
+    en: Via the website.
+    ka: ვებგვერდის მეშვეობით.
+  contacts:
+    website: https://georgia.themayhew.org/
+  consent: false
+  checked: 2026-12-17
