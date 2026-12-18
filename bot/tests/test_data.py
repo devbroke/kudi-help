@@ -53,3 +53,22 @@ def test_every_city_has_a_map_centre(d):
     map_ts = (Path(__file__).resolve().parents[2] / "site" / "src" / "lib" / "map.ts").read_text(encoding="utf-8")
     centres = set(re.findall(r"^\s+(\w+): \[\d", map_ts, re.M))
     assert set(d.labels["cities"]) - {"all"} <= centres
+
+
+def test_injured_animal_lists_clinics_after_organisations(d):
+    found = d.match("injured", "kutaisi", "dog")
+    assert found and all(o.get("kind") == "clinic" for o in found)
+    tbilisi = d.match("injured", "tbilisi", "dog")
+    kinds = [o.get("kind", "organisation") for o in tbilisi]
+    assert kinds == sorted(kinds, key=lambda k: k == "clinic")
+    assert "clinic" in kinds
+
+
+def test_clinics_do_not_appear_in_unrelated_fallback(d):
+    assert all(o.get("kind") != "clinic" for o in d.match("adopt", "batumi", "dog"))
+
+
+def test_validate_rejects_bad_phone(d):
+    bad = [dict(d.orgs[0], contacts={"phone": "12345"})]
+    with pytest.raises(ValueError, match="phone"):
+        validate(bad, d.labels)

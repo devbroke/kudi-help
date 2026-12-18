@@ -64,10 +64,16 @@ def menu_kb(lang: str, extra: list[list[tuple[str, str]]] | None = None) -> Inli
 def format_org(org: dict, lang: str) -> str:
     e = html.escape
     lines = [f"<b>{e(org['name'])}</b>", e(org["description"][lang])]
+    if org.get("address"):
+        lines.append(f"📍 {e(org['address'])}" + (" · 24/7" if org.get("open_24h") else ""))
     lines.append(f"<i>{e(t('how', lang))}:</i> {e(org['intake'][lang])}")
-    links = [f'<a href="{e(url)}">{CONTACT_NAMES.get(k, k)}</a>' for k, url in org["contacts"].items()]
+    if org["contacts"].get("phone"):
+        lines.append(f"☎ {e(org['contacts']['phone'])}")
+    links = [f'<a href="{e(url)}">{CONTACT_NAMES.get(k, k)}</a>'
+             for k, url in org["contacts"].items() if k != "phone"]
     links += [f'<a href="{e(x["url"])}">{e(x["label"])}</a>' for x in org.get("extra_links", [])]
-    lines.append(" · ".join(links))
+    if links:
+        lines.append(" · ".join(links))
     if not org.get("consent"):
         lines.append(f"<i>({e(t('unverified', lang))})</i>")
     return "\n".join(lines)

@@ -17,7 +17,10 @@ export interface Org {
   languages: string[];
   description: Tr;
   intake: Tr;
-  contacts: Partial<Record<'website' | 'telegram' | 'facebook' | 'instagram', string>>;
+  kind?: 'organisation' | 'clinic';
+  address?: string;
+  open_24h?: boolean;
+  contacts: Partial<Record<'website' | 'telegram' | 'facebook' | 'instagram' | 'phone', string>>;
   extra_links?: { label: string; url: string }[];
   donate?: string;
   consent: boolean;

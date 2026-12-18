@@ -10,6 +10,7 @@
 # Allowed values:
 #   cities:   tbilisi, batumi, kutaisi, zugdidi, rustavi, gori, all
 #   species:  dog, cat
+#   kind:     organisation (default), clinic
 #   services: rescue, vet, sterilization, shelter, foster, adoption,
 #             lost_found, legal, documentation, food, abroad_adoption
 
@@ -160,3 +161,275 @@
     website: https://georgia.themayhew.org/
   consent: false
   checked: 2026-12-17
+
+# Veterinary clinics. Public business addresses only. Source: public listings,
+# not yet confirmed by the clinics (consent: false).
+
+- id: zooplaza-tbilisi
+  name: Zooplaza
+  kind: clinic
+  cities: [tbilisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  open_24h: true
+  address: 67 Merab Kostava St, Saburtalo
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек, по данным справочников работает круглосуточно."
+    en: "Private veterinary clinic for dogs and cats, listed as open 24 hours."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის, ცნობარების მიხედვით მუშაობს 24 საათი."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 599 52 05 58"
+  source: https://www.yell.ge/company.php?lan=eng&id=106824
+  consent: false
+  checked: 2026-12-18
+
+- id: vet-point-tbilisi
+  name: Vet Point
+  kind: clinic
+  cities: [tbilisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  open_24h: true
+  address: 8 Akaki Shanidze St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек, по данным справочников работает круглосуточно."
+    en: "Private veterinary clinic for dogs and cats, listed as open 24 hours."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის, ცნობარების მიხედვით მუშაობს 24 საათი."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 322 23 22 67"
+  source: https://competento.com/en/necessary-informatio/vet-fointi/
+  consent: false
+  checked: 2026-12-18
+
+- id: ab-vet-buneba-tbilisi
+  name: AB-Vet Buneba
+  kind: clinic
+  cities: [tbilisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 166/5 Otar Chiladze St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 593 55 79 79"
+  source: https://madloba.info/en/tbilisi/veterinarnye-kliniki/ab-vet-buneba/
+  consent: false
+  checked: 2026-12-18
+
+- id: vet-house-tbilisi
+  name: Vet House
+  kind: clinic
+  cities: [tbilisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 70 Mickiewicz St; 7 Kipshidze St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    website: http://vethouse.ge/en
+  source: http://vethouse.ge/en
+  consent: false
+  checked: 2026-12-18
+
+- id: vet-help-batumi
+  name: Vet Help
+  kind: clinic
+  cities: [batumi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 8 Griboedov St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 591 33 24 53"
+    facebook: https://www.facebook.com/p/Vet-Help-100086062163680/
+  source: https://www.facebook.com/p/Vet-Help-100086062163680/
+  consent: false
+  checked: 2026-12-18
+
+- id: eurovetservis-batumi
+  name: Eurovetservis
+  kind: clinic
+  cities: [batumi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 15 Sherif Khimshiashvili St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 550 00 11 69"
+    facebook: https://www.facebook.com/p/Eurovetservis_Batumi-100094689515879/
+  source: https://www.facebook.com/p/Eurovetservis_Batumi-100094689515879/
+  consent: false
+  checked: 2026-12-18
+
+- id: kalandadze-vet-batumi
+  name: George Kalandadze Veterinary Clinic
+  kind: clinic
+  cities: [batumi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 16 Melikishvili St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 593 51 25 25"
+  source: https://yp.com.ge/en/organizations/org-147019-en
+  consent: false
+  checked: 2026-12-18
+
+- id: stark-vet-batumi
+  name: STARK vet clinic
+  kind: clinic
+  cities: [batumi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 107 Ilia Chavchavadze St
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 599 54 18 71"
+  source: https://madloba.info/en/batumi/veterinary-clinics/stark/
+  consent: false
+  checked: 2026-12-18
+
+- id: gaf-kutaisi
+  name: GAF
+  kind: clinic
+  cities: [kutaisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  open_24h: true
+  address: 95 Shota Rustaveli Ave
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек, по данным справочников работает круглосуточно."
+    en: "Private veterinary clinic for dogs and cats, listed as open 24 hours."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის, ცნობარების მიხედვით მუშაობს 24 საათი."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 514 50 40 50"
+  source: https://madloba.info/kutaisi/veterinarnye-kliniki/
+  consent: false
+  checked: 2026-12-18
+
+- id: geo-vet-kutaisi
+  name: Geo Vet
+  kind: clinic
+  cities: [kutaisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 51 Ilia Chavchavadze Ave
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 571 55 88 44"
+  source: https://madloba.info/kutaisi/veterinarnye-kliniki/
+  consent: false
+  checked: 2026-12-18
+
+- id: pet-med-kutaisi
+  name: Pet Med
+  kind: clinic
+  cities: [kutaisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 45 Ilia Chavchavadze Ave
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 599 77 36 55"
+  source: https://madloba.info/kutaisi/veterinarnye-kliniki/
+  consent: false
+  checked: 2026-12-18
+
+- id: for-pets-kutaisi
+  name: For Pets
+  kind: clinic
+  cities: [kutaisi]
+  species: [dog, cat]
+  services: [vet]
+  languages: [ka]
+  address: 44 Zviad Gamsakhurdia Ave
+  description:
+    ru: "Частная ветеринарная клиника для собак и кошек."
+    en: "Private veterinary clinic for dogs and cats."
+    ka: "კერძო ვეტერინარული კლინიკა ძაღლებისა და კატებისთვის."
+  intake:
+    ru: "Платные услуги. Позвоните перед визитом: часы работы и цены меняются."
+    en: "Paid services. Call before coming: hours and prices change."
+    ka: "ფასიანი მომსახურება. მისვლამდე დარეკეთ: სამუშაო საათები და ფასები იცვლება."
+  contacts:
+    phone: "+995 551 95 25 58"
+  source: https://madloba.info/kutaisi/veterinarnye-kliniki/for-pets/
+  consent: false
+  checked: 2026-12-18
