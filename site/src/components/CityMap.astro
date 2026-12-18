@@ -1,0 +1,35 @@
+---
+// City-level map: one dot per city, sized by the number of organisations working there.
+// Clicking a city filters the directory below. Nationwide organisations are counted separately.
+import type { Org, Labels, Lang } from '../lib/data';
+import { MAP, project, CITY_CENTRES } from '../lib/map';
+import { UI } from '../lib/i18n';
+
+interface Props { orgs: Org[]; labels: Labels; lang: Lang }
+const { orgs, labels, lang } = Astro.props;
+const t = UI[lang];
+const cities = Object.keys(CITY_CENTRES)
+  .map((key) => {
+    const count = orgs.filter((o) => o.cities.includes(key)).length;
+    const [x, y] = project(...CITY_CENTRES[key]);
+    return { key, count, x, y, name: labels.cities[key]?.[lang] ?? key };
+  })
+  .filter((c) => c.count > 0);
+const nationwide = orgs.filter((o) => o.cities.includes('all')).length;
+const r = (n: number) => 7 + Math.sqrt(n) * 5;
+---
+<figure class="citymap">
+  <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} role="group" aria-label={t.mapLabel}>
+    <path d={MAP.path} class="land" />
+    {cities.map((c) => (
+      <a href={`#city=${c.key}`} data-city={c.key} aria-label={`${c.name}: ${c.count}`}>
+        <circle cx={c.x} cy={c.y} r={r(c.count)} class="dot" />
+        <text x={c.x} y={c.y + 5} class="count" text-anchor="middle">{c.count}</text>
+        <text x={c.x} y={c.y - r(c.count) - 6} class="name" text-anchor="middle">{c.name}</text>
+      </a>
+    ))}
+  </svg>
+  <figcaption class="small">
+    {t.mapNote}{nationwide > 0 && <> {t.mapNationwide.replace('{n}', String(nationwide))}</>}
+  </figcaption>
+</figure>

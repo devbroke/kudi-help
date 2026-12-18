@@ -23,6 +23,9 @@ export const UI: Record<Lang, Record<string, string>> = {
     help: 'Как помочь',
     docs: 'Документация',
     source: 'Исходный код',
+    mapLabel: 'Карта городов, где работают организации',
+    mapNote: 'Карта показывает только города, где работают организации, и никогда не показывает места животных. Нажмите на город, чтобы отфильтровать список.',
+    mapNationwide: 'Ещё {n} работают по всей Грузии.',
   },
   en: {
     langName: 'English',
@@ -46,6 +49,9 @@ export const UI: Record<Lang, Record<string, string>> = {
     help: 'How to help',
     docs: 'Documentation',
     source: 'Source code',
+    mapLabel: 'Map of cities where organisations work',
+    mapNote: 'The map shows only cities where organisations work, never where animals are. Click a city to filter the list.',
+    mapNationwide: '{n} more work across Georgia.',
   },
   ka: {
     langName: 'ქართული',
@@ -69,6 +75,9 @@ export const UI: Record<Lang, Record<string, string>> = {
     help: 'როგორ დავეხმაროთ',
     docs: 'დოკუმენტაცია',
     source: 'წყაროს კოდი',
+    mapLabel: 'ქალაქების რუკა, სადაც ორგანიზაციები მუშაობენ',
+    mapNote: 'რუკა აჩვენებს მხოლოდ ქალაქებს, სადაც ორგანიზაციები მუშაობენ, და არასოდეს — ცხოველების ადგილებს. დააჭირეთ ქალაქს სიის გასაფილტრად.',
+    mapNationwide: 'კიდევ {n} მუშაობს მთელ საქართველოში.',
   },
 };
 

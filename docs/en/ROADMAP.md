@@ -20,8 +20,9 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 👤 needs a human decisi
 - ✅ Telegram bot that routes a person to an organisation and stores nothing.
 - ✅ Trilingual documentation, English by default; CI with tests and a site build.
 - ✅ Documentation on the website with a language switcher; "How to help" page.
-- 🚧 Publish the website on GitHub Pages under the project account (workflow ready). 👤 Enable Pages: Settings → Pages → Source: GitHub Actions.
-- ⏳ Map of organisations and vet clinics only (public addresses of their offices), no animal points.
+- ✅ Publish the website on GitHub Pages under the project account.
+- ✅ City-level map of where organisations work, without tiles or third-party requests.
+- ⏳ Vet clinics in the directory, with public clinic addresses only.
 
 ## Phase 2. Intake of reports
 

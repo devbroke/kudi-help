@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import OrgCard from '../../components/OrgCard.astro';
+import CityMap from '../../components/CityMap.astro';
 import { LANGS, getOrgs, getLabels, type Lang } from '../../lib/data';
 import { UI, CONTRIBUTE_URL } from '../../lib/i18n';
 
@@ -21,6 +22,7 @@ const filters = [
 ---
 <Base lang={lang} path="">
   <p class="lead">{t.tagline}</p>
+  <CityMap orgs={orgs} labels={labels} lang={lang} />
   <form class="filters" id="filters">
     {filters.map((f) => (
       <label>
@@ -43,7 +45,7 @@ const filters = [
     const form = document.getElementById('filters');
     const cards = [...document.querySelectorAll('[data-org]')];
     const empty = document.getElementById('empty');
-    form.addEventListener('change', () => {
+    const apply = () => {
       const f = Object.fromEntries(new FormData(form));
       let shown = 0;
       for (const c of cards) {
@@ -55,6 +57,16 @@ const filters = [
         if (ok) shown++;
       }
       empty.hidden = shown > 0;
-    });
+    };
+    form.addEventListener('change', apply);
+    // A click on a city in the map selects it in the filter.
+    for (const a of document.querySelectorAll('.citymap [data-city]')) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        form.elements.city.value = a.dataset.city;
+        apply();
+        document.getElementById('filters').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
   </script>
 </Base>
