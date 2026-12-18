@@ -106,8 +106,11 @@ def test_invited_volunteer_sees_exact_point(admin, app):
     assert point.headers["cache-control"] == "no-store"
     assert (point.json()["lat"], point.json()["lon"]) == pytest.approx(VAKE)
 
-    # The tier-1 reporter cannot read exact points, not even of the case they filed.
-    assert reporter.get(f"/api/cases/{case_id}/point").status_code in (400, 403)
+    # The author may see their own point; another tier-1 member may not.
+    assert reporter.get(f"/api/cases/{case_id}/point").status_code == 200
+    other = client(app)
+    other.post("/api/register", json={"pseudonym": "lynx"})
+    assert other.get(f"/api/cases/{case_id}/point").status_code == 403
     assert vol.post(f"/api/cases/{case_id}/close", json={}).status_code == 200
     assert vol.post(f"/api/cases/{case_id}/delete", json={}).status_code == 404
 
