@@ -270,14 +270,16 @@ END $$;
 -- Cases the member may list: zone-level fields only, never the point.
 CREATE FUNCTION app.list_cases() RETURNS TABLE (id uuid, zone_id text, species text, status text,
                                                 created_on date, mine boolean, can_see_point boolean)
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = app, public AS $$
-  SELECT c.id, c.zone_id, c.species, c.status, c.created_on, c.created_by = (app.me()).id,
-         c.exact_point IS NOT NULL AND app.can_see_exact(app.me(), c)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = app, public AS $$
+DECLARE m app.members := app.me();  -- fails for anonymous or revoked sessions, even with no cases
+BEGIN
+  RETURN QUERY
+  SELECT c.id, c.zone_id, c.species, c.status, c.created_on, c.created_by = m.id,
+         c.exact_point IS NOT NULL AND app.can_see_exact(m, c)
     FROM cases c
-   WHERE app.can_see_exact(app.me(), c)
-      OR ((app.me()).tier = 1 AND c.approved)
-   ORDER BY c.created_on DESC
-$$;
+   WHERE app.can_see_exact(m, c) OR (m.tier = 1 AND c.approved)
+   ORDER BY c.created_on DESC;
+END $$;
 
 -- Returns the exact point of a case, if allowed. Logs every read, enforces a rate limit and
 -- raises an alert when one member reads many cases of one zone within an hour.

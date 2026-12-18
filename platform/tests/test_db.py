@@ -88,10 +88,10 @@ def test_volunteer_needs_two_vouches(admin):
     c1 = coordinator(admin, "c1")
     token = Api(c1).one("SELECT app.create_invitation(2, %s, '{}')", ["tbilisi:vake"])[0]
     with pytest.raises(psycopg.errors.RaiseException, match="vouches"):
-        Api().one("SELECT app.redeem(%s, 'v')", token)
+        Api().one("SELECT app.redeem(%s, 'vol1')", token)
     c2 = coordinator(admin, "c2")
     Api(c2).one("SELECT app.vouch(%s)", token)
-    v = Api().one("SELECT app.redeem(%s, 'v')", token)[0]
+    v = Api().one("SELECT app.redeem(%s, 'vol1')", token)[0]
     assert admin.execute("SELECT tier, cardinality(invited_by) FROM app.members WHERE id = %s", (v,)).fetchone() == (2, 2)
     with pytest.raises(psycopg.errors.RaiseException, match="invalid"):
         Api().one("SELECT app.redeem(%s, 'again')", token)
@@ -120,7 +120,7 @@ def test_exact_point_visible_only_in_own_zone(admin):
 
 
 def test_point_is_encrypted_and_needs_the_key(admin):
-    reporter = registered("r")
+    reporter = registered("reporter1")
     case = Api(reporter).one("SELECT app.add_case('tbilisi:vake', 'cat', %s, %s)", *VAKE)[0]
     raw = admin.execute("SELECT exact_point FROM app.cases WHERE id = %s", (case,)).fetchone()[0]
     assert b"41.70" not in bytes(raw)
@@ -132,9 +132,9 @@ def test_point_is_encrypted_and_needs_the_key(admin):
 
 def test_reads_are_logged_and_rate_limited(admin):
     admin.execute("UPDATE app.settings SET value = 3 WHERE key = 'views_per_hour'")
-    reporter = registered("r")
+    reporter = registered("reporter1")
     case = Api(reporter).one("SELECT app.add_case('tbilisi:vake', 'dog', %s, %s)", *VAKE)[0]
-    v = volunteer(admin, ["tbilisi:vake"], "v")
+    v = volunteer(admin, ["tbilisi:vake"], "vol1")
     api = Api(v)
     for _ in range(3):
         api.one("SELECT * FROM app.case_point(%s)", case)
@@ -146,9 +146,9 @@ def test_reads_are_logged_and_rate_limited(admin):
 def test_bulk_zone_reading_raises_alert(admin):
     admin.execute("UPDATE app.settings SET value = 2 WHERE key = 'alert_views_per_hour'")
     admin.execute("UPDATE app.settings SET value = 10 WHERE key = 'new_member_cases_per_day'")
-    reporter = registered("r")
+    reporter = registered("reporter1")
     cases = [Api(reporter).one("SELECT app.add_case('tbilisi:vake', 'dog', %s, %s)", *VAKE)[0] for _ in range(2)]
-    v = volunteer(admin, ["tbilisi:vake"], "v")
+    v = volunteer(admin, ["tbilisi:vake"], "vol1")
     for c in cases:
         Api(v).one("SELECT * FROM app.case_point(%s)", c)
     assert admin.execute("SELECT reason FROM app.alerts WHERE member_id = %s", (v,)).fetchall() == [
@@ -156,7 +156,7 @@ def test_bulk_zone_reading_raises_alert(admin):
 
 
 def test_new_members_have_a_daily_limit_and_points_must_be_in_georgia(admin):
-    r = registered("r")
+    r = registered("reporter1")
     api = Api(r)
     with pytest.raises(psycopg.errors.RaiseException, match="outside"):
         api.one("SELECT app.add_case('tbilisi:vake', 'dog', 55.75, 37.61)")
@@ -167,7 +167,7 @@ def test_new_members_have_a_daily_limit_and_points_must_be_in_georgia(admin):
 
 
 def test_closed_cases_forget_their_point(admin):
-    r = registered("r")
+    r = registered("reporter1")
     case = Api(r).one("SELECT app.add_case('tbilisi:vake', 'dog', %s, %s)", *VAKE)[0]
     Api(r).one("SELECT app.close_case(%s)", case)
     assert admin.execute("SELECT app.forget_old_points(current_date + 10)").fetchone()[0] == 0
@@ -178,9 +178,9 @@ def test_closed_cases_forget_their_point(admin):
 
 def test_public_counts_are_delayed_confirmed_and_thresholded(admin):
     admin.execute("UPDATE app.settings SET value = 100 WHERE key = 'new_member_cases_per_day'")
-    r = registered("r")
+    r = registered("reporter1")
     c = coordinator(admin, "tb")
-    v = volunteer(admin, ["tbilisi:vake", "tbilisi:isani"], "v")
+    v = volunteer(admin, ["tbilisi:vake", "tbilisi:isani"], "vol1")
 
     def case(zone, confirmed=True):
         cid = Api(r).one("SELECT app.add_case(%s, 'dog', %s, %s)", zone, *VAKE)[0]
@@ -214,7 +214,7 @@ def test_revoking_a_member_revokes_their_branch(admin):
     for m in (v, child):
         with pytest.raises(psycopg.errors.InvalidAuthorizationSpecification):
             Api(m).all("SELECT * FROM app.list_cases()")
-    w = volunteer(admin, ["tbilisi:vake"], "w")
+    w = volunteer(admin, ["tbilisi:vake"], "vol2")
     with pytest.raises(psycopg.errors.RaiseException, match="only coordinators"):
         Api(w).one("SELECT app.revoke_branch(%s)", c)
 
