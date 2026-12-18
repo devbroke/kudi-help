@@ -44,3 +44,7 @@ article code { font-size:.9em; }
 .citymap a:hover .dot, .citymap a:focus .dot { fill-opacity:1; stroke:var(--fg); }
 .citymap .count { fill:#fff; font:600 14px system-ui, sans-serif; pointer-events:none; }
 .citymap .name { fill:var(--fg); font:13px system-ui, "Noto Sans Georgian", sans-serif; pointer-events:none; }
+.org .kind { margin-left:.5rem; font-size:.75rem; font-weight:500; padding:.1rem .45rem; border-radius:999px; background:#eef0f7; color:#3d4a7a; vertical-align:middle; }
+.address { font-size:.9rem; margin:.25rem 0; }
+.address::before { content:"📍 "; }
+.badge { margin-left:.5rem; font-size:.75rem; font-weight:600; padding:.05rem .4rem; border-radius:4px; background:#fff1e0; color:var(--warn); }

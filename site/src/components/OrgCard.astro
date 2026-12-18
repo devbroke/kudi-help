@@ -15,15 +15,17 @@ const tag = (group: keyof Labels, v: string) => labels[group][v]?.[lang] ?? v;
   data-species={org.species.join(' ')}
   data-services={org.services.join(' ')}
 >
-  <h2>{org.name}</h2>
+  <h2>{org.name}{org.kind === 'clinic' && <span class="kind">{t.clinic}</span>}</h2>
   <p class="meta">
     {org.cities.map((c) => tag('cities', c)).join(', ')} · {org.species.map((s) => tag('species', s)).join(', ')}
   </p>
   <p>{org.description[lang]}</p>
+  {org.address && <p class="address">{org.address}{org.open_24h && <span class="badge">24/7</span>}</p>}
   <ul class="tags">{org.services.map((s) => <li>{tag('services', s)}</li>)}</ul>
   <p><strong>{t.howToRequest}:</strong> {org.intake[lang]}</p>
   <p class="links">
-    {Object.entries(org.contacts).map(([k, url]) => (
+    {org.contacts.phone && <a href={`tel:${org.contacts.phone.replace(/\s/g, '')}`}>{org.contacts.phone}</a>}
+    {Object.entries(org.contacts).filter(([k]) => k !== 'phone').map(([k, url]) => (
       <a href={url} rel="noopener noreferrer">{contactNames[k as keyof typeof contactNames] ?? k}</a>
     ))}
     {org.extra_links?.map((l) => <a href={l.url} rel="noopener noreferrer">{l.label}</a>)}

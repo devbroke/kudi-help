@@ -2,12 +2,17 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
 
 LANGS = ("en", "ka", "ru")
+KINDS = ("organisation", "clinic")
+CONTACT_KEYS = {"website", "telegram", "facebook", "instagram", "phone"}
+PHONE = re.compile(r"^\+995( \d{2,3}){3,4}$")
+
 DATA_DIR = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
 
 
@@ -38,7 +43,10 @@ class Directory:
             if (city in o["cities"] or "all" in o["cities"]) and species in o["species"]
         ]
         exact = [o for o in local if wanted & set(o["services"])]
-        return sorted(exact or local, key=lambda o: o["name"].lower())
+        # Fallback lists organisations only: a clinic is useful only when vet care was asked for.
+        fallback = [o for o in local if o.get("kind", "organisation") == "organisation"]
+        # Organisations first, then clinics, each alphabetically.
+        return sorted(exact or fallback, key=lambda o: (o.get("kind") == "clinic", o["name"].lower()))
 
 
 def validate(orgs: list[dict], labels: dict) -> None:
@@ -56,6 +64,17 @@ def validate(orgs: list[dict], labels: dict) -> None:
             unknown = set(o[field]) - set(labels[group])
             if unknown:
                 raise ValueError(f"{where}: unknown values in {field}: {sorted(unknown)}")
+        if o.get("kind", "organisation") not in KINDS:
+            raise ValueError(f"{where}: unknown kind {o['kind']}")
+        unknown_contacts = set(o["contacts"]) - CONTACT_KEYS
+        if unknown_contacts:
+            raise ValueError(f"{where}: unknown contacts {sorted(unknown_contacts)}")
+        phone = o["contacts"].get("phone")
+        if phone is not None and not PHONE.match(phone):
+            raise ValueError(f"{where}: phone must look like +995 5xx xx xx xx, got {phone!r}")
+        for url in (v for k, v in o["contacts"].items() if k != "phone"):
+            if not str(url).startswith(("https://", "http://")):
+                raise ValueError(f"{where}: contact is not a URL: {url}")
         for lang in LANGS:
             for field in ("description", "intake"):
                 if lang not in o[field]:
