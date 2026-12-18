@@ -12,6 +12,7 @@ export const DOCS = [
   { file: 'THREAT_MODEL.md', slug: 'threat-model' },
   { file: 'CONTRIBUTING.md', slug: 'contributing' },
   { file: 'DEPLOY.md', slug: 'deploy' },
+  { file: 'PLATFORM.md', slug: 'platform' },
 ] as const;
 
 const SLUG_BY_FILE = Object.fromEntries(DOCS.map((d) => [d.file, d.slug]));

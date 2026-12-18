@@ -21,6 +21,7 @@ Principles built into the code:
 | Threat model and data rules | [THREAT_MODEL](docs/en/THREAT_MODEL.md) | [THREAT_MODEL](docs/ru/THREAT_MODEL.md) | [THREAT_MODEL](docs/ka/THREAT_MODEL.md) |
 | Contributing | [CONTRIBUTING](docs/en/CONTRIBUTING.md) | [CONTRIBUTING](docs/ru/CONTRIBUTING.md) | [CONTRIBUTING](docs/ka/CONTRIBUTING.md) |
 | Deploying without revealing the author | [DEPLOY](docs/en/DEPLOY.md) | [DEPLOY](docs/ru/DEPLOY.md) | [DEPLOY](docs/ka/DEPLOY.md) |
+| Report storage and the closed platform | [PLATFORM](docs/en/PLATFORM.md) | [PLATFORM](docs/ru/PLATFORM.md) | [PLATFORM](docs/ka/PLATFORM.md) |
 | Reporting a vulnerability | [SECURITY](SECURITY.md) | [SECURITY](SECURITY.md#русский) | [SECURITY](SECURITY.md#ქართული) |
 
 English is the project's default language: code, comments, branches, commits and pull requests are in English. User-facing texts and documentation are kept in all three languages. Georgian texts are drafts until reviewed by a native speaker.
