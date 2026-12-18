@@ -1,2 +1,4 @@
 psycopg[binary]==3.3.10
 pytest
+starlette==1.11.0
+httpx

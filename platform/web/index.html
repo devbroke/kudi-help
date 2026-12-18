@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Straylink</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>Straylink</strong>
+    <nav id="nav" hidden>
+      <a href="#cases" data-t="cases"></a>
+      <a href="#new" data-t="newCase"></a>
+      <a href="#invite" data-t="invite" data-min-tier="2"></a>
+      <a href="#alerts" data-t="alerts" data-min-tier="3"></a>
+      <button id="logout" type="button" data-t="logout"></button>
+    </nav>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="ka">ქართული</option><option value="ru">Русский</option>
+    </select>
+  </header>
+  <main id="main"></main>
+  <p id="toast" role="status" hidden></p>
+  <noscript>This app needs JavaScript.</noscript>
+</body>
+</html>
