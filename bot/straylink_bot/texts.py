@@ -81,18 +81,23 @@ T = {
     "privacy": {
         "ru": (
             "Бот не спрашивает телефон, имя и адрес, не хранит и не публикует ваши сообщения. "
-            "Он только подбирает организации, и после ответа ничего не остаётся.\n\n"
+            "Он подбирает организации, и после ответа ничего не остаётся.\n\n"
+            "Если вы отправляете заявку, она уходит только в закрытый чат выбранной организации: район, описание и фото без метаданных. "
+            "Бот её не сохраняет. Если вы разрешили ответ, id вашего чата хранится только в памяти бота 7 дней.\n\n"
             "Сам Telegram может передать властям IP-адрес и номер телефона по судебному запросу. "
             "Если это для вас риск, пользуйтесь сайтом через Tor Browser и связывайтесь с организациями через Signal."
         ),
         "en": (
             "The bot does not ask for your phone, name or address and does not store or publish your messages. "
-            "It only matches organisations; nothing is kept after the answer.\n\n"
+            "It matches organisations; nothing is kept after the answer.\n\n"
+            "If you send a report, it goes only to the chosen organisation's private chat: district, description and a photo without metadata. "
+            "The bot does not keep it. If you allow a reply, your chat id is kept only in the bot's memory for 7 days.\n\n"
             "Telegram itself may hand your IP address and phone number to authorities on a court order. "
             "If that is a risk for you, use the website via Tor Browser and contact organisations via Signal."
         ),
         "ka": (
             "ბოტი არ ითხოვს ტელეფონს, სახელს ან მისამართს და არ ინახავს თქვენს შეტყობინებებს.\n\n"
+            "განაცხადი იგზავნება მხოლოდ არჩეული ორგანიზაციის დახურულ ჩატში. ბოტი მას არ ინახავს.\n\n"
             "Telegram-ს შეუძლია სასამართლოს მოთხოვნით გადასცეს თქვენი IP-მისამართი და ნომერი ხელისუფლებას."
         ),
     },
@@ -102,3 +107,122 @@ T = {
 def t(key: str, lang: str) -> str:
     value = T[key]
     return value if isinstance(value, str) else value.get(lang) or value["en"]
+
+
+# Report intake (sending a case to a partner organisation).
+T.update({
+    "btn_report": {
+        "en": "✉️ Send a report to {org}",
+        "ru": "✉️ Отправить заявку: {org}",
+        "ka": "✉️ განაცხადის გაგზავნა: {org}",
+    },
+    "report_intro": {
+        "en": (
+            "<b>Report to {org}</b>\n\n"
+            "The report goes only to the organisation's private chat. Nothing is published.\n"
+            "• Give a <b>district</b>, not an exact address: the organisation will ask you privately if needed.\n"
+            "• Coordinates and map links are removed automatically.\n"
+            "• Photo metadata (including location) is removed before sending.\n\n"
+            "Which district or area? (e.g. \"Saburtalo\")"
+        ),
+        "ru": (
+            "<b>Заявка в {org}</b>\n\n"
+            "Заявка уходит только в закрытый чат организации. Ничего не публикуется.\n"
+            "• Укажите <b>район</b>, а не точный адрес: если нужно, организация спросит лично.\n"
+            "• Координаты и ссылки на карты удаляются автоматически.\n"
+            "• Метаданные фото (включая геометку) удаляются перед отправкой.\n\n"
+            "Какой район? (например, «Сабуртало»)"
+        ),
+        "ka": (
+            "<b>განაცხადი: {org}</b>\n\n"
+            "განაცხადი მხოლოდ ორგანიზაციის დახურულ ჩატში იგზავნება. არაფერი ქვეყნდება.\n"
+            "• მიუთითეთ <b>რაიონი</b> და არა ზუსტი მისამართი.\n"
+            "• კოორდინატები და რუკის ბმულები ავტომატურად იშლება.\n"
+            "• ფოტოს მეტამონაცემები (მათ შორის ადგილმდებარეობა) იშლება.\n\n"
+            "რომელი რაიონი? (მაგ. „საბურთალო“)"
+        ),
+    },
+    "ask_details": {
+        "en": "What happened? Describe the animal and its condition (up to 1000 characters).",
+        "ru": "Что случилось? Опишите животное и его состояние (до 1000 символов).",
+        "ka": "რა მოხდა? აღწერეთ ცხოველი და მისი მდგომარეობა (1000 სიმბოლომდე).",
+    },
+    "ask_photo": {
+        "en": "Send one photo of the animal, or press Skip.",
+        "ru": "Пришлите одно фото животного или нажмите «Пропустить».",
+        "ka": "გამოგზავნეთ ცხოველის ერთი ფოტო ან დააჭირეთ „გამოტოვება“.",
+    },
+    "btn_skip": {"en": "Skip", "ru": "Пропустить", "ka": "გამოტოვება"},
+    "ask_contact": {
+        "en": (
+            "May the organisation reply to you here, through the bot?\n\n"
+            "If yes, the bot keeps your chat id <b>in memory only</b> for 7 days to pass replies on. "
+            "Nothing is written to disk. If no, the organisation cannot contact you."
+        ),
+        "ru": (
+            "Может ли организация ответить вам здесь, через бота?\n\n"
+            "Если да, бот держит id вашего чата <b>только в памяти</b> 7 дней, чтобы передавать ответы. "
+            "На диск ничего не пишется. Если нет, организация не сможет с вами связаться."
+        ),
+        "ka": (
+            "შეუძლია თუ არა ორგანიზაციას გიპასუხოთ აქ, ბოტის მეშვეობით?\n\n"
+            "თუ კი, ბოტი თქვენი ჩატის id-ს <b>მხოლოდ მეხსიერებაში</b> ინახავს 7 დღით. დისკზე არაფერი იწერება."
+        ),
+    },
+    "btn_contact_yes": {"en": "Yes, they may reply", "ru": "Да, пусть ответят", "ka": "კი, შეუძლიათ მიპასუხონ"},
+    "btn_contact_no": {"en": "No", "ru": "Нет", "ka": "არა"},
+    "preview": {"en": "Check the report before sending:", "ru": "Проверьте заявку перед отправкой:", "ka": "შეამოწმეთ განაცხადი გაგზავნამდე:"},
+    "btn_send": {"en": "Send", "ru": "Отправить", "ka": "გაგზავნა"},
+    "btn_cancel": {"en": "Cancel", "ru": "Отменить", "ka": "გაუქმება"},
+    "report_sent": {
+        "en": "Sent to {org}. Report code: <code>{code}</code>. Please do not post the location publicly.",
+        "ru": "Отправлено в {org}. Код заявки: <code>{code}</code>. Пожалуйста, не публикуйте место в открытом доступе.",
+        "ka": "გაიგზავნა: {org}. განაცხადის კოდი: <code>{code}</code>. გთხოვთ, ადგილი საჯაროდ არ გამოაქვეყნოთ.",
+    },
+    "report_failed": {
+        "en": "The report could not be delivered. Please contact the organisation directly using the links above.",
+        "ru": "Не удалось доставить заявку. Свяжитесь с организацией напрямую по ссылкам выше.",
+        "ka": "განაცხადის მიწოდება ვერ მოხერხდა. დაუკავშირდით ორგანიზაციას პირდაპირ.",
+    },
+    "report_cancelled": {"en": "Cancelled. Nothing was sent.", "ru": "Отменено. Ничего не отправлено.", "ka": "გაუქმდა. არაფერი გაიგზავნა."},
+    "rate_limited": {
+        "en": "Too many reports today. Please contact the organisation directly.",
+        "ru": "Сегодня слишком много заявок. Свяжитесь с организацией напрямую.",
+        "ka": "დღეს ძალიან ბევრი განაცხადია. დაუკავშირდით ორგანიზაციას პირდაპირ.",
+    },
+    "too_long": {"en": "Too long, please shorten it.", "ru": "Слишком длинно, сократите, пожалуйста.", "ka": "ძალიან გრძელია, შეამოკლეთ."},
+    "send_text": {"en": "Please send text.", "ru": "Пришлите, пожалуйста, текст.", "ka": "გთხოვთ, გამოგზავნოთ ტექსტი."},
+    "no_location": {
+        "en": "Please do not send a location pin. Type the district instead.",
+        "ru": "Пожалуйста, не отправляйте геоточку. Напишите район текстом.",
+        "ka": "გთხოვთ, ნუ გამოგზავნით ადგილმდებარეობას. დაწერეთ რაიონი.",
+    },
+    "scrubbed": {
+        "en": "Exact coordinates or map links were removed from your text.",
+        "ru": "Из текста удалены точные координаты или ссылки на карты.",
+        "ka": "ტექსტიდან წაიშალა ზუსტი კოორდინატები ან რუკის ბმულები.",
+    },
+    "reply_from": {"en": "Reply from {org} (report {code}):", "ru": "Ответ от {org} (заявка {code}):", "ka": "პასუხი {org}-სგან (განაცხადი {code}):"},
+    # Texts for the partner organisation's chat.
+    "p_new": {"en": "New report {code}", "ru": "Новая заявка {code}", "ka": "ახალი განაცხადი {code}"},
+    "p_situation": {"en": "Situation", "ru": "Ситуация", "ka": "სიტუაცია"},
+    "p_place": {"en": "Place", "ru": "Место", "ka": "ადგილი"},
+    "p_species": {"en": "Animal", "ru": "Животное", "ka": "ცხოველი"},
+    "p_details": {"en": "Details", "ru": "Подробности", "ka": "დეტალები"},
+    "p_contact_yes": {
+        "en": "Reply to this message to answer the reporter (text only, for 7 days).",
+        "ru": "Ответьте на это сообщение, чтобы написать автору заявки (только текст, 7 дней).",
+        "ka": "უპასუხეთ ამ შეტყობინებას, რომ ავტორს მიწეროთ (მხოლოდ ტექსტი, 7 დღე).",
+    },
+    "p_contact_no": {
+        "en": "The reporter asked not to be contacted.",
+        "ru": "Автор просил с ним не связываться.",
+        "ka": "ავტორმა ითხოვა, არ დაუკავშირდნენ.",
+    },
+    "p_delivered": {"en": "Delivered to the reporter.", "ru": "Доставлено автору заявки.", "ka": "მიეწოდა ავტორს."},
+    "p_unreachable": {
+        "en": "The reporter can no longer be reached through the bot.",
+        "ru": "Автору заявки больше нельзя ответить через бота.",
+        "ka": "ავტორთან ბოტით დაკავშირება აღარ არის შესაძლებელი.",
+    },
+})

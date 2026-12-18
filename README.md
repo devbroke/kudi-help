@@ -69,6 +69,12 @@ BOT_TOKEN=... SITE_URL=https://straylink.help .venv/bin/python -m straylink_bot.
 
 The token comes from @BotFather. Flow: language → "An animal needs help" → what happened → city → dog or cat → list of organisations with contacts. If the person picks "I see a capture", the bot first shows how to act lawfully. Dialogue state lives in the buttons, so the bot has no database.
 
+### Reports to partner organisations
+
+When an organisation has agreed to receive reports through the bot, its card in the bot gets a "Send a report" button. The person gives a district (not an address), a description and an optional photo; the bot forwards it to the organisation's private chat. Coordinates and map links are removed, location pins are refused, photos are re-encoded without metadata, and nothing is written to disk. The organisation can answer by replying to the report, if the person allowed it.
+
+Partner chats are configured outside the repository: copy `bot/partners.example.yaml` to `partners.yaml` and run with `PARTNERS_FILE=partners.yaml`. Optional `REPORT_SALT` sets the salt for rate limiting. Without a partners file the bot is a directory only.
+
 Docker (from the repository root): `docker build -f bot/Dockerfile -t straylink-bot . && docker run -e BOT_TOKEN=... -e SITE_URL=https://straylink.help straylink-bot`
 
 ## License

@@ -1,0 +1,11 @@
+# Copy to partners.yaml (never commit it) and set PARTNERS_FILE=partners.yaml.
+# Keys are organisation ids from data/orgs.yaml. Add a partner only with the
+# organisation's written agreement to receive reports through the bot.
+#
+# chat_id: a private group of the organisation with the bot added.
+#          Get it by adding the bot and checking the update, or via @RawDataBot.
+# lang:    language of the report header in that chat (en, ka, ru). Default en.
+
+catebi:
+  chat_id: -1000000000000
+  lang: ka

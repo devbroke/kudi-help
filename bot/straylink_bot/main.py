@@ -16,6 +16,7 @@ from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from . import intake
 from .data import LANGS, Directory
 from .texts import t
 
@@ -24,7 +25,8 @@ LANG_NAMES = {"ka": "ქართული", "en": "English", "ru": "Русск�
 CONTACT_NAMES = {"website": "Web", "telegram": "Telegram", "facebook": "Facebook", "instagram": "Instagram"}
 
 directory = Directory.load()
-dp = Dispatcher()
+dp = Dispatcher()  # default MemoryStorage: report drafts live in memory only
+dp.include_router(intake.setup_from_env(directory))
 
 
 def kb(rows: list[list[tuple[str, str]]]) -> InlineKeyboardMarkup:
@@ -47,8 +49,8 @@ def lang_kb() -> InlineKeyboardMarkup:
     return kb([[(LANG_NAMES[l], f"M:{l}") for l in LANGS]])
 
 
-def menu_kb(lang: str) -> InlineKeyboardMarkup:
-    rows = [
+def menu_kb(lang: str, extra: list[list[tuple[str, str]]] | None = None) -> InlineKeyboardMarkup:
+    rows = (extra or []) + [
         [(t("btn_help", lang), f"H:{lang}")],
         [(t("btn_law", lang), f"W:{lang}")],
         [(t("btn_privacy", lang), f"P:{lang}")],
@@ -153,11 +155,12 @@ async def result(cb: CallbackQuery) -> None:
         else:
             current = f"{current}\n\n{part}" if current else part
     chunks.append(current)
+    final_kb = menu_kb(lang, intake.report_rows(orgs, lang, situation, city, species))
     await cb.message.edit_text(chunks[0], disable_web_page_preview=True,
-                               reply_markup=menu_kb(lang) if len(chunks) == 1 else None)
+                               reply_markup=final_kb if len(chunks) == 1 else None)
     for i, chunk in enumerate(chunks[1:], start=2):
         await cb.message.answer(chunk, disable_web_page_preview=True,
-                                reply_markup=menu_kb(lang) if i == len(chunks) else None)
+                                reply_markup=final_kb if i == len(chunks) else None)
     await cb.answer()
 
 
