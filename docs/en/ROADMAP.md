@@ -25,9 +25,9 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 👤 needs a human decisi
 
 ## Phase 2. Intake of reports
 
-- ⏳ The bot accepts a report (situation, district, species, optional photo) and forwards it to the matching partner organisation's private chat. Nothing is published.
-- ⏳ No phone number requested, Telegram user id stored only as a salted hash, EXIF removed from photos, location to district precision.
-- ⏳ Private storage outside Georgia (PocketBase or Postgres) with reports deleted 30–60 days after a case is closed.
+- ✅ The bot accepts a report (situation, district, species, optional photo) and forwards it to the matching partner organisation's private chat. Nothing is published. The organisation can reply through the bot if the person allowed it.
+- ✅ No phone number requested, Telegram user id used only as a salted hash for rate limits, EXIF removed from photos, coordinates and map links removed, location pins refused. Nothing is written to disk.
+- ⏳ Private storage outside Georgia (PocketBase or Postgres) with reports deleted 30–60 days after a case is closed. Needed only if partners want case tracking; today reports are not stored at all.
 - ⏳ Web form as an alternative to Telegram, reachable via Tor.
 - 👤 Bot token from @BotFather, a VPS outside Georgia, at least one partner organisation with a chat for reports.
 
