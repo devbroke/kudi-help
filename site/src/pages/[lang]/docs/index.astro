@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../../lib/data';
+import { DOCS, getDoc } from '../../../lib/docs';
+import { UI } from '../../../lib/i18n';
+import { url } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const docs = DOCS.map((d) => getDoc(lang, d.slug));
+---
+<Base lang={lang} title={t.docs} path="docs/">
+  <article>
+    <h1>{t.docs}</h1>
+    <ul class="doclist">
+      {docs.map((d) => <li><a href={url(`${lang}/docs/${d.slug}/`)}>{d.title}</a></li>)}
+    </ul>
+  </article>
+</Base>

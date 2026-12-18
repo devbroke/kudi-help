@@ -20,6 +20,9 @@ export const UI: Record<Lang, Record<string, string>> = {
     addOrg: 'Добавить или исправить организацию',
     noDonations: 'Сайт не собирает пожертвования. Помогайте напрямую организациям по их ссылкам.',
     bot: 'Telegram-бот',
+    help: 'Как помочь',
+    docs: 'Документация',
+    source: 'Исходный код',
   },
   en: {
     langName: 'English',
@@ -40,6 +43,9 @@ export const UI: Record<Lang, Record<string, string>> = {
     addOrg: 'Add or correct an organisation',
     noDonations: 'This site does not collect donations. Support organisations directly via their links.',
     bot: 'Telegram bot',
+    help: 'How to help',
+    docs: 'Documentation',
+    source: 'Source code',
   },
   ka: {
     langName: 'ქართული',
@@ -60,6 +66,9 @@ export const UI: Record<Lang, Record<string, string>> = {
     addOrg: 'ორგანიზაციის დამატება ან შესწორება',
     noDonations: 'საიტი შემოწირულობებს არ აგროვებს. დაეხმარეთ ორგანიზაციებს პირდაპირ.',
     bot: 'Telegram-ბოტი',
+    help: 'როგორ დავეხმაროთ',
+    docs: 'დოკუმენტაცია',
+    source: 'წყაროს კოდი',
   },
 };
 
@@ -68,3 +77,4 @@ export const BRAND = 'Straylink';
 // Set at deploy time; empty hides the link.
 export const BOT_URL = import.meta.env.PUBLIC_BOT_URL ?? 'https://t.me/straylinkbot';
 export const CONTRIBUTE_URL = import.meta.env.PUBLIC_CONTRIBUTE_URL ?? '';
+export const REPO_URL = import.meta.env.PUBLIC_REPO_URL ?? '';
