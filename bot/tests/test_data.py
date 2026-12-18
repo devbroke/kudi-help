@@ -1,6 +1,6 @@
 import pytest
 
-from animal_bot.data import Directory, validate
+from straylink_bot.data import Directory, validate
 
 
 @pytest.fixture(scope="module")

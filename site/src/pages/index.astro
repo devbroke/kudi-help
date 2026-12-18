@@ -1,17 +1,18 @@
 ---
 import { LANGS } from '../lib/data';
-import { UI } from '../lib/i18n';
+import { UI, BRAND } from '../lib/i18n';
 ---
 <!doctype html>
 <html lang="ka">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{UI.ka.siteTitle} · {UI.en.siteTitle}</title>
+    <title>{BRAND} — {UI.en.siteTitle}</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <main class="chooser">
+      <h1>{BRAND}</h1>
       {LANGS.map((l) => (
         <a href={`/${l}/`}><strong>{UI[l].langName}</strong><span>{UI[l].siteTitle}</span></a>
       ))}

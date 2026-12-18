@@ -3,7 +3,9 @@
 body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Georgian", sans-serif; color:var(--fg); background:var(--bg); }
 header { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center; padding:1rem 1.25rem; border-bottom:1px solid var(--line); background:var(--card); }
 header a { color:var(--fg); text-decoration:none; }
-.brand { font-weight:700; margin-right:auto; }
+.brand { font-weight:700; margin-right:auto; display:flex; flex-direction:column; line-height:1.2; }
+.brand small { font-weight:400; color:var(--muted); font-size:.8rem; }
+.chooser h1 { margin:0 0 .5rem; text-align:center; }
 nav { display:flex; gap:1rem; flex-wrap:wrap; }
 nav a:hover { color:var(--accent); }
 .langs a[aria-current] { font-weight:700; color:var(--accent); }

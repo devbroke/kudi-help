@@ -1,11 +1,11 @@
 ---
 import { LANGS, type Lang } from '../lib/data';
-import { UI, BOT_URL } from '../lib/i18n';
+import { UI, BOT_URL, BRAND } from '../lib/i18n';
 
 interface Props { lang: Lang; title?: string; path: string }
 const { lang, title, path } = Astro.props;
 const t = UI[lang];
-const fullTitle = title ? `${title} · ${t.siteTitle}` : t.siteTitle;
+const fullTitle = title ? `${title} · ${BRAND}` : `${BRAND} — ${t.siteTitle}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -13,12 +13,13 @@ const fullTitle = title ? `${title} · ${t.siteTitle}` : t.siteTitle;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="description" content={t.tagline} />
     <title>{fullTitle}</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
-      <a class="brand" href={`/${lang}/`}>{t.siteTitle}</a>
+      <a class="brand" href={`/${lang}/`}>{BRAND}<small>{t.siteTitle}</small></a>
       <nav>
         <a href={`/${lang}/`}>{t.directory}</a>
         <a href={`/${lang}/law/`}>{t.law}</a>

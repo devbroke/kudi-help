@@ -63,6 +63,8 @@ export const UI: Record<Lang, Record<string, string>> = {
   },
 };
 
+export const BRAND = 'Straylink';
+
 // Заполняется при деплое; пусто — ссылка скрывается.
-export const BOT_URL = import.meta.env.PUBLIC_BOT_URL ?? '';
+export const BOT_URL = import.meta.env.PUBLIC_BOT_URL ?? 'https://t.me/straylinkbot';
 export const CONTRIBUTE_URL = import.meta.env.PUBLIC_CONTRIBUTE_URL ?? '';

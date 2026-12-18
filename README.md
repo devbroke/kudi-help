@@ -1,4 +1,6 @@
-# Помощь уличным животным в Грузии
+# Straylink — помощь уличным животным в Грузии
+
+Сайт: straylink.help · бот: @straylinkbot
 
 Справочник организаций (сайт) и Telegram-бот, который передаёт человека нужному фонду. Оба читают одни и те же данные из `data/`.
 
@@ -38,7 +40,7 @@ npm run build      # готовый сайт в site/dist/
 
 Необязательные переменные при сборке:
 
-- `PUBLIC_BOT_URL` — ссылка на бота в меню, например `https://t.me/имя_бота`;
+- `PUBLIC_BOT_URL` — ссылка на бота в меню, по умолчанию `https://t.me/straylinkbot`;
 - `PUBLIC_CONTRIBUTE_URL` — ссылка «Добавить или исправить организацию» (форма или репозиторий).
 
 Страницы: `/ka/`, `/en/`, `/ru/` — справочник с фильтрами по городу, виду и типу помощи; `/<язык>/law/` — памятка по закону; `/<язык>/privacy/` — приватность.
@@ -48,12 +50,12 @@ npm run build      # готовый сайт в site/dist/
 ```
 cd bot
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-BOT_TOKEN=... SITE_URL=https://ваш-сайт .venv/bin/python -m animal_bot.main
+BOT_TOKEN=... SITE_URL=https://straylink.help .venv/bin/python -m straylink_bot.main
 ```
 
 Токен выдаёт @BotFather. Сценарий: язык → «Животному нужна помощь» → что случилось → город → собака или кошка → список организаций с контактами. При выборе «Вижу отлов» бот сначала показывает, как законно действовать. Состояние диалога хранится в кнопках, поэтому у бота нет базы данных.
 
-Docker: `docker build -f bot/Dockerfile -t animal-bot . && docker run -e BOT_TOKEN=... -e SITE_URL=... animal-bot` (из корня проекта).
+Docker: `docker build -f bot/Dockerfile -t straylink-bot . && docker run -e BOT_TOKEN=... -e SITE_URL=https://straylink.help straylink-bot` (из корня проекта).
 
 ## Что ещё нужно сделать
 

@@ -1,7 +1,7 @@
 """Тексты бота. Грузинский — черновик, нужна вычитка носителем."""
 
 T = {
-    "choose_lang": "აირჩიეთ ენა · Choose language · Выберите язык",
+    "choose_lang": "Straylink\n\nაირჩიეთ ენა · Choose language · Выберите язык",
     "menu": {
         "ru": "Чем помочь?",
         "en": "How can I help?",
