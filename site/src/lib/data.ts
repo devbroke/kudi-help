@@ -1,10 +1,10 @@
-// Загрузка общих данных из ../data (тех же, что читает бот).
+// Loads shared data from ../data (the same files the bot reads).
 import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'js-yaml';
 import { marked } from 'marked';
 
-export const LANGS = ['ka', 'en', 'ru'] as const;
+export const LANGS = ['en', 'ka', 'ru'] as const;
 export type Lang = (typeof LANGS)[number];
 type Tr = Record<Lang, string>;
 

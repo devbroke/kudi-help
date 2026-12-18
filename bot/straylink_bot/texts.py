@@ -1,4 +1,4 @@
-"""Тексты бота. Грузинский — черновик, нужна вычитка носителем."""
+"""Bot texts. Georgian is a draft and needs review by a native speaker."""
 
 T = {
     "choose_lang": "Straylink\n\nაირჩიეთ ენა · Choose language · Выберите язык",
