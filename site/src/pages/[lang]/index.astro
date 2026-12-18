@@ -39,7 +39,7 @@ const filters = [
   {CONTRIBUTE_URL && <p><a href={CONTRIBUTE_URL}>{t.addOrg}</a></p>}
 
   <script is:inline>
-    // Фильтрация без запросов к серверу: всё уже на странице.
+    // Client-side filtering, no server requests: everything is already on the page.
     const form = document.getElementById('filters');
     const cards = [...document.querySelectorAll('[data-org]')];
     const empty = document.getElementById('empty');

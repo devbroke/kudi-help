@@ -1,4 +1,4 @@
-"""Загрузка справочника и подбор организаций. Чистые функции, без сети и без хранения данных."""
+"""Directory loading and organisation matching. Pure functions: no network, no stored data."""
 from __future__ import annotations
 
 import os
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-LANGS = ("ka", "en", "ru")
+LANGS = ("en", "ka", "ru")
 DATA_DIR = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
 
 
@@ -27,11 +27,11 @@ class Directory:
         return self.labels.get(group, {}).get(key, {}).get(lang, key)
 
     def cities(self) -> list[str]:
-        """Города, в которых есть хотя бы одна организация (кроме 'all')."""
+        """Cities with at least one organisation (excluding 'all')."""
         return sorted({c for o in self.orgs for c in o["cities"] if c != "all"})
 
     def match(self, situation: str, city: str, species: str) -> list[dict]:
-        """Организации для ситуации. Сначала точные совпадения по услугам, иначе все в городе."""
+        """Organisations for a situation: exact service matches first, otherwise everyone in the city."""
         wanted = set(self.labels["situations"][situation]["services"])
         local = [
             o for o in self.orgs
@@ -42,21 +42,21 @@ class Directory:
 
 
 def validate(orgs: list[dict], labels: dict) -> None:
-    """Падает с понятной ошибкой, если в orgs.yaml опечатка — до того как бот запустится."""
+    """Fail with a clear error on a typo in orgs.yaml, before the bot starts."""
     ids = set()
     for o in orgs:
         where = o.get("id", "?")
         for field in ("id", "name", "cities", "species", "services", "description", "intake", "contacts"):
             if field not in o:
-                raise ValueError(f"{where}: нет поля {field}")
+                raise ValueError(f"{where}: missing field {field}")
         if o["id"] in ids:
-            raise ValueError(f"{where}: повторяющийся id")
+            raise ValueError(f"{where}: duplicate id")
         ids.add(o["id"])
         for group, field in (("cities", "cities"), ("species", "species"), ("services", "services")):
             unknown = set(o[field]) - set(labels[group])
             if unknown:
-                raise ValueError(f"{where}: неизвестные значения в {field}: {sorted(unknown)}")
+                raise ValueError(f"{where}: unknown values in {field}: {sorted(unknown)}")
         for lang in LANGS:
             for field in ("description", "intake"):
                 if lang not in o[field]:
-                    raise ValueError(f"{where}: нет перевода {field}.{lang}")
+                    raise ValueError(f"{where}: missing translation {field}.{lang}")

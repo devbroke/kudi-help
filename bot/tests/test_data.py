@@ -24,7 +24,7 @@ def test_capture_routes_to_documentation(d):
 
 
 def test_fallback_to_all_local_orgs(d):
-    # В Батуми нет организаций со стерилизацией: показываем всех в городе.
+    # No sterilization orgs in Batumi: show everyone in the city.
     ids = [o["id"] for o in d.match("sterilize", "batumi", "cat")]
     assert ids == ["dogcat-batumi"]
 

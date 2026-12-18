@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Статический сайт: никакого серверного кода, никаких сторонних скриптов и счётчиков.
+// Static site: no server code, no third-party scripts or counters.
 export default defineConfig({
   output: 'static',
   trailingSlash: 'always',

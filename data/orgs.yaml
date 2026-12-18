@@ -1,13 +1,13 @@
-# Справочник организаций. Единый источник данных для сайта и бота.
+# Organisation directory. Single source of data for the website and the bot.
 #
-# Правила:
-#  - Публикуем только то, что организация сама публикует или явно разрешила.
-#  - Никаких адресов уличных животных, мест кормления и личных телефонов волонтёров.
-#  - consent: false означает, что организация ещё не подтвердила карточку.
-#    Такие карточки показываются с пометкой «не подтверждено».
-#  - checked: дата последней проверки контактов (YYYY-MM-DD).
+# Rules:
+#  - Publish only what the organisation publishes itself or has explicitly allowed.
+#  - No addresses of street animals, feeding spots or volunteers' personal phones.
+#  - consent: false means the organisation has not confirmed its card yet.
+#    Such cards are shown with a "not confirmed" note.
+#  - checked: date the contacts were last verified (YYYY-MM-DD).
 #
-# Допустимые значения:
+# Allowed values:
 #   cities:   tbilisi, batumi, kutaisi, zugdidi, rustavi, gori, all
 #   species:  dog, cat
 #   services: rescue, vet, sterilization, shelter, foster, adoption,

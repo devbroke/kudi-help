@@ -1,5 +1,5 @@
-# Подписи для значений из orgs.yaml на трёх языках.
-# Грузинский текст — черновик, нужна вычитка носителем языка.
+# Labels for orgs.yaml values in three languages.
+# Georgian text is a draft and needs review by a native speaker.
 
 cities:
   tbilisi: { ru: Тбилиси, en: Tbilisi, ka: თბილისი }
@@ -27,7 +27,7 @@ services:
   documentation: { ru: Документирование, en: Documentation, ka: დოკუმენტირება }
   food: { ru: Корм, en: Food, ka: საკვები }
 
-# Какие услуги подходят под каждую ситуацию из бота.
+# Which services fit each situation in the bot.
 situations:
   injured:
     label: { ru: Животное ранено или болеет, en: Injured or sick animal, ka: ცხოველი დაშავებულია ან ავადაა }

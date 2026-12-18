@@ -1,7 +1,7 @@
-"""Telegram-бот: подбирает организации по ситуации, городу и виду животного.
+"""Telegram bot: matches organisations by situation, city and species.
 
-Бот ничего не хранит. Всё состояние диалога лежит в callback_data кнопок,
-поэтому нет ни базы, ни FSM-хранилища, ни логов с идентификаторами пользователей.
+The bot stores nothing. All dialogue state lives in the buttons' callback_data,
+so there is no database, no FSM storage and no logs with user identifiers.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ dp = Dispatcher()
 
 
 def kb(rows: list[list[tuple[str, str]]]) -> InlineKeyboardMarkup:
-    """rows: [[(текст, callback_data или https://url), ...], ...]"""
+    """rows: [[(text, callback_data or https://url), ...], ...]"""
     return InlineKeyboardMarkup(inline_keyboard=[
         [
             InlineKeyboardButton(text=text, url=data) if data.startswith("https://")
@@ -144,7 +144,7 @@ async def result(cb: CallbackQuery) -> None:
     else:
         parts.append(t("none", lang))
     parts.append(f"<i>{t('safety', lang)}</i>")
-    # Лимит Telegram — 4096 символов на сообщение: длинный ответ режем по карточкам.
+    # Telegram limits a message to 4096 characters: split long answers between cards.
     chunks, current = [], ""
     for part in parts:
         if current and len(current) + len(part) + 2 > 4000:
@@ -162,7 +162,7 @@ async def result(cb: CallbackQuery) -> None:
 
 
 async def run() -> None:
-    # WARNING: на уровне INFO aiogram пишет служебные строки об апдейтах; они нам не нужны.
+    # WARNING: at INFO level aiogram logs update details, which we do not want.
     logging.basicConfig(level=logging.WARNING)
     bot = Bot(os.environ["BOT_TOKEN"], default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await dp.start_polling(bot)
