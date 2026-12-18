@@ -35,6 +35,14 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Build with a sample report summary
+        run: |
+          mkdir -p ../data/public
+          cp test/summary.fixture.json ../data/public/summary.json
+          npm run build
+          grep -q 'Reports by district' dist/en/index.html
+          grep -q 'Vake' dist/en/index.html
+          grep -q 'ვაკე' dist/ka/index.html
 
   docs:
     runs-on: ubuntu-latest

@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import OrgCard from '../../components/OrgCard.astro';
 import CityMap from '../../components/CityMap.astro';
+import ReportSummary from '../../components/ReportSummary.astro';
+import { getSummary } from '../../lib/summary';
 import { LANGS, getOrgs, getLabels, type Lang } from '../../lib/data';
 import { UI, CONTRIBUTE_URL } from '../../lib/i18n';
 
@@ -12,6 +14,7 @@ const lang = Astro.params.lang as Lang;
 const t = UI[lang];
 const orgs = getOrgs();
 const labels = getLabels();
+const summary = getSummary();
 const used = (key: 'cities' | 'species' | 'services') =>
   [...new Set(orgs.flatMap((o) => o[key]))].sort();
 const filters = [
@@ -23,6 +26,7 @@ const filters = [
 <Base lang={lang} path="">
   <p class="lead">{t.tagline}</p>
   <CityMap orgs={orgs} labels={labels} lang={lang} />
+  {summary && <ReportSummary summary={summary} labels={labels} lang={lang} />}
   <form class="filters" id="filters">
     {filters.map((f) => (
       <label>

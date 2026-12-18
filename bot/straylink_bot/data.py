@@ -31,6 +31,13 @@ class Directory:
     def label(self, group: str, key: str, lang: str) -> str:
         return self.labels.get(group, {}).get(key, {}).get(lang, key)
 
+    def districts(self, city: str) -> dict[str, dict]:
+        """District keys and labels for a city, or {} if the city is counted as a whole."""
+        return self.labels.get("districts", {}).get(city, {})
+
+    def district_label(self, city: str, key: str, lang: str) -> str:
+        return self.districts(city).get(key, {}).get(lang, key)
+
     def cities(self) -> list[str]:
         """Cities with at least one organisation (excluding 'all')."""
         return sorted({c for o in self.orgs for c in o["cities"] if c != "all"})
@@ -49,7 +56,18 @@ class Directory:
         return sorted(exact or fallback, key=lambda o: (o.get("kind") == "clinic", o["name"].lower()))
 
 
+def validate_districts(labels: dict) -> None:
+    for city, districts in labels.get("districts", {}).items():
+        if city not in labels["cities"]:
+            raise ValueError(f"districts: unknown city {city}")
+        for key, names in districts.items():
+            missing = set(LANGS) - set(names)
+            if missing:
+                raise ValueError(f"districts: {city}.{key}: missing translation {sorted(missing)}")
+
+
 def validate(orgs: list[dict], labels: dict) -> None:
+    validate_districts(labels)
     """Fail with a clear error on a typo in orgs.yaml, before the bot starts."""
     ids = set()
     for o in orgs:

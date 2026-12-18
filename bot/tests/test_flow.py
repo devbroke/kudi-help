@@ -156,3 +156,34 @@ def test_cancel_sends_nothing(env):
     feed(dp, bot, msg("more text after cancel"))
     assert texts(session, PARTNER_CHAT.id) == []
     assert any("Nothing was sent" in t for t in texts(session, PRIVATE.id))
+
+
+def test_district_button_is_used_and_recorded(env, tmp_path):
+    from straylink_bot.store import ReportStore
+
+    dp, bot, session = env
+    intake.cfg.store = ReportStore(tmp_path / "r.db")
+    try:
+        for step in [cb("I:ru:injured:tbilisi:cat:catebi"), cb("D:ru:vake"), msg("Кошка хромает"),
+                     cb("K:ru"), cb("N:ru"), cb("G:ru")]:
+            feed(dp, bot, step)
+        report = texts(session, PARTNER_CHAT.id)[0]
+        assert "Vake" in report  # partner language is English
+        assert [r[1:] for r in intake.cfg.store.rows()] == [("tbilisi", "vake")]
+    finally:
+        intake.cfg.store = None
+
+
+def test_free_text_district_is_not_stored(env, tmp_path):
+    from straylink_bot.store import ReportStore
+
+    dp, bot, session = env
+    intake.cfg.store = ReportStore(tmp_path / "r.db")
+    try:
+        for step in [cb("I:en:injured:tbilisi:cat:catebi"), msg("near the old bridge"), msg("thin cat"),
+                     cb("K:en"), cb("N:en"), cb("G:en")]:
+            feed(dp, bot, step)
+        assert "near the old bridge" in texts(session, PARTNER_CHAT.id)[0]
+        assert [r[1:] for r in intake.cfg.store.rows()] == [("tbilisi", None)]
+    finally:
+        intake.cfg.store = None

@@ -23,6 +23,7 @@ from aiogram.types import BufferedInputFile, CallbackQuery, InlineKeyboardButton
 
 from .data import Directory
 from .partners import Partner
+from .store import ReportStore, open_from_env
 from .privacy import RateLimiter, ReplyRelay, report_code, scrub_location, strip_metadata, user_key
 from .texts import t
 
@@ -49,6 +50,7 @@ class _Config:
     salt: bytes = secrets.token_bytes(32)
     limiter = RateLimiter(limit=3, window=24 * 3600)
     relay = ReplyRelay(ttl=REPLY_TTL)
+    store: ReportStore | None = None
 
 
 cfg = _Config()
@@ -91,8 +93,13 @@ async def start_report(cb: CallbackQuery, state: FSMContext) -> None:
         return
     await state.set_state(Report.district)
     await state.set_data({"lang": lang, "situation": situation, "city": city, "species": species, "org": org_id})
+    districts = list(cfg.directory.districts(city))
+    rows = [
+        [(cfg.directory.district_label(city, k, lang), f"D:{lang}:{k}") for k in districts[i:i + 2]]
+        for i in range(0, len(districts), 2)
+    ]
     await cb.message.answer(t("report_intro", lang).format(org=html.escape(_org_name(org_id))),
-                            reply_markup=_kb([_cancel_row(lang)]))
+                            reply_markup=_kb(rows + [_cancel_row(lang)]))
     await cb.answer()
 
 
@@ -122,15 +129,31 @@ async def _read_text(message: Message, lang: str, limit: int) -> str | None:
     return clean
 
 
+async def _ask_details(message: Message, state: FSMContext, lang: str) -> None:
+    await state.set_state(Report.details)
+    await message.answer(t("ask_details", lang), reply_markup=_kb([_cancel_row(lang)]))
+
+
+@router.callback_query(StateFilter(Report.district), F.data.startswith("D:"))
+async def picked_district(cb: CallbackQuery, state: FSMContext) -> None:
+    _, lang, key = cb.data.split(":")
+    city = (await state.get_data())["city"]
+    if key not in cfg.directory.districts(city):
+        await cb.answer()
+        return
+    await state.update_data(district_key=key, district=cfg.directory.district_label(city, key, lang))
+    await _ask_details(cb.message, state, lang)
+    await cb.answer()
+
+
 @router.message(StateFilter(Report.district))
 async def got_district(message: Message, state: FSMContext) -> None:
     lang = (await state.get_data())["lang"]
     text = await _read_text(message, lang, MAX_DISTRICT)
     if text is None:
         return
-    await state.update_data(district=text)
-    await state.set_state(Report.details)
-    await message.answer(t("ask_details", lang), reply_markup=_kb([_cancel_row(lang)]))
+    await state.update_data(district=text, district_key=None)
+    await _ask_details(message, state, lang)
 
 
 @router.message(StateFilter(Report.details))
@@ -183,10 +206,12 @@ def partner_text(data: dict, code: str, lang: str) -> str:
     d = cfg.directory
     e = html.escape
     situation = d.labels["situations"][data["situation"]]["label"][lang]
+    key = data.get("district_key")
+    district = d.district_label(data["city"], key, lang) if key else data["district"]
     lines = [
         f"<b>{e(t('p_new', lang).format(code=code))}</b>",
         f"<b>{e(t('p_situation', lang))}:</b> {e(situation)}",
-        f"<b>{e(t('p_place', lang))}:</b> {e(d.label('cities', data['city'], lang))}, {e(data['district'])}",
+        f"<b>{e(t('p_place', lang))}:</b> {e(d.label('cities', data['city'], lang))}, {e(district)}",
         f"<b>{e(t('p_species', lang))}:</b> {e(d.label('species', data['species'], lang))}",
         f"<b>{e(t('p_details', lang))}:</b> {e(data['details'])}",
         "",
@@ -236,6 +261,12 @@ async def send_report(cb: CallbackQuery, state: FSMContext, bot: Bot) -> None:
         await cb.message.edit_text(t("report_failed", lang))
         await cb.answer()
         return
+    if cfg.store:
+        try:
+            cfg.store.record(city=data["city"], district=data.get("district_key"), species=data["species"],
+                             situation=data["situation"], org=data["org"])
+        except Exception:  # noqa: BLE001 - the report was delivered; statistics are secondary
+            log.warning("could not record report statistics")
     if data.get("contact"):
         cfg.relay.add(partner.chat_id, sent.message_id, cb.message.chat.id, code, lang)
     await cb.message.edit_text(t("report_sent", lang).format(org=org, code=code))
@@ -267,4 +298,5 @@ def setup_from_env(directory: Directory) -> Router:
 
     partners = load_partners(os.environ.get("PARTNERS_FILE"), {o["id"] for o in directory.orgs})
     configure(directory, partners, os.environ.get("REPORT_SALT"))
+    cfg.store = open_from_env()
     return router

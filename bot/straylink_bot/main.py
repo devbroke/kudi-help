@@ -9,6 +9,7 @@ import asyncio
 import html
 import logging
 import os
+from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
@@ -18,7 +19,13 @@ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMar
 
 from . import intake
 from .data import LANGS, Directory
+from .env import load_dotenv
 from .texts import t
+
+if __name__ == "__main__":
+    # Read .env before any setting is used; tests import this module without it.
+    load_dotenv(Path.cwd() / ".env")
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 LANG_NAMES = {"ka": "ქართული", "en": "English", "ru": "Русский"}
@@ -173,7 +180,8 @@ async def result(cb: CallbackQuery) -> None:
 async def run() -> None:
     # WARNING: at INFO level aiogram logs update details, which we do not want.
     logging.basicConfig(level=logging.WARNING)
-    bot = Bot(os.environ["BOT_TOKEN"], default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    token = os.environ.get("BOT_TOKEN") or os.environ["TELEGRAM_BOT_TOKEN"]
+    bot = Bot(token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await dp.start_polling(bot)
 
 
