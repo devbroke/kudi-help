@@ -1,7 +1,7 @@
 ---
 import { LANGS, type Lang } from '../lib/data';
 import { UI, BOT_URL, BRAND, REPO_URL } from '../lib/i18n';
-import { url } from '../lib/url';
+import { url, STYLESHEET } from '../lib/url';
 
 interface Props { lang: Lang; title?: string; path: string }
 const { lang, title, path } = Astro.props;
@@ -17,7 +17,7 @@ const fullTitle = title ? `${title} · ${BRAND}` : `${BRAND} — ${t.siteTitle}`
     <meta name="description" content={t.tagline} />
     <title>{fullTitle}</title>
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(`${l}/${path}`)} />)}
-    <link rel="stylesheet" href={url('style.css')} />
+    <link rel="stylesheet" href={STYLESHEET} />
   </head>
   <body>
     <header>

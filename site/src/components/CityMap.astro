@@ -20,10 +20,10 @@ const r = (n: number) => 7 + Math.sqrt(n) * 5;
 ---
 <figure class="citymap">
   <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} role="group" aria-label={t.mapLabel}>
-    <path d={MAP.path} class="land" />
+    <path d={MAP.path} class="land" fill="#e9efe9" />
     {cities.map((c) => (
       <a href={`#city=${c.key}`} data-city={c.key} aria-label={`${c.name}: ${c.count}`}>
-        <circle cx={c.x} cy={c.y} r={r(c.count)} class="dot" />
+        <circle cx={c.x} cy={c.y} r={r(c.count)} class="dot" fill="#2f6f4e" />
         <text x={c.x} y={c.y + 5} class="count" text-anchor="middle">{c.count}</text>
         <text x={c.x} y={c.y - r(c.count) - 6} class="name" text-anchor="middle">{c.name}</text>
       </a>
