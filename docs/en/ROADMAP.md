@@ -19,8 +19,8 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 👤 needs a human decisi
 - ✅ Static website in three languages: directory with filters, 2027 law guide, privacy page.
 - ✅ Telegram bot that routes a person to an organisation and stores nothing.
 - ✅ Trilingual documentation, English by default; CI with tests and a site build.
-- 🚧 Documentation on the website with a language switcher; "How to help" page.
-- ⏳ Publish the website on GitHub Pages under the project account. 👤 Enable Pages in the repository settings.
+- ✅ Documentation on the website with a language switcher; "How to help" page.
+- 🚧 Publish the website on GitHub Pages under the project account (workflow ready). 👤 Enable Pages: Settings → Pages → Source: GitHub Actions.
 - ⏳ Map of organisations and vet clinics only (public addresses of their offices), no animal points.
 
 ## Phase 2. Intake of reports

@@ -1,6 +1,7 @@
 ---
 import { LANGS, type Lang } from '../lib/data';
-import { UI, BOT_URL, BRAND } from '../lib/i18n';
+import { UI, BOT_URL, BRAND, REPO_URL } from '../lib/i18n';
+import { url } from '../lib/url';
 
 interface Props { lang: Lang; title?: string; path: string }
 const { lang, title, path } = Astro.props;
@@ -15,24 +16,32 @@ const fullTitle = title ? `${title} · ${BRAND}` : `${BRAND} — ${t.siteTitle}`
     <meta name="referrer" content="no-referrer" />
     <meta name="description" content={t.tagline} />
     <title>{fullTitle}</title>
-    <link rel="stylesheet" href="/style.css" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(`${l}/${path}`)} />)}
+    <link rel="stylesheet" href={url('style.css')} />
   </head>
   <body>
     <header>
-      <a class="brand" href={`/${lang}/`}>{BRAND}<small>{t.siteTitle}</small></a>
+      <a class="brand" href={url(`${lang}/`)}>{BRAND}<small>{t.siteTitle}</small></a>
       <nav>
-        <a href={`/${lang}/`}>{t.directory}</a>
-        <a href={`/${lang}/law/`}>{t.law}</a>
-        <a href={`/${lang}/privacy/`}>{t.privacy}</a>
+        <a href={url(`${lang}/`)}>{t.directory}</a>
+        <a href={url(`${lang}/help/`)}>{t.help}</a>
+        <a href={url(`${lang}/law/`)}>{t.law}</a>
+        <a href={url(`${lang}/docs/`)}>{t.docs}</a>
         {BOT_URL && <a href={BOT_URL} rel="noopener">{t.bot}</a>}
       </nav>
-      <nav class="langs">
+      <nav class="langs" aria-label="Language">
         {LANGS.map((l) => (
-          <a href={`/${l}/${path}`} aria-current={l === lang ? 'true' : undefined}>{UI[l].langName}</a>
+          <a href={url(`${l}/${path}`)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{UI[l].langName}</a>
         ))}
       </nav>
     </header>
     <main><slot /></main>
-    <footer><p>{t.noDonations}</p></footer>
+    <footer>
+      <p>{t.noDonations}</p>
+      <p>
+        <a href={url(`${lang}/privacy/`)}>{t.privacy}</a>
+        {REPO_URL && <> · <a href={REPO_URL} rel="noopener">{t.source}</a></>}
+      </p>
+    </footer>
   </body>
 </html>

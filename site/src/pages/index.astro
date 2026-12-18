@@ -1,20 +1,26 @@
 ---
 import { LANGS } from '../lib/data';
 import { UI, BRAND } from '../lib/i18n';
+import { url } from '../lib/url';
+// English is the default language: the root page sends visitors to /en/
+// without JavaScript, and still offers every language.
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="refresh" content={`0; url=${url('en/')}`} />
+    <link rel="canonical" href={url('en/')} />
     <title>{BRAND} — {UI.en.siteTitle}</title>
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href={url('style.css')} />
   </head>
   <body>
     <main class="chooser">
       <h1>{BRAND}</h1>
       {LANGS.map((l) => (
-        <a href={`/${l}/`}><strong>{UI[l].langName}</strong><span>{UI[l].siteTitle}</span></a>
+        <a href={url(`${l}/`)} lang={l}><strong>{UI[l].langName}</strong><span>{UI[l].siteTitle}</span></a>
       ))}
     </main>
   </body>
