@@ -1,0 +1,9 @@
+{
+  "generated": "2027-03-31",
+  "from": "2026-12-14",
+  "to": "2027-03-14",
+  "threshold": 3,
+  "cities": {
+    "tbilisi": { "total": 7, "districts": { "vake": 4 }, "other": 3 }
+  }
+}

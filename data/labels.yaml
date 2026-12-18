@@ -44,3 +44,18 @@ situations:
   capture:
     label: { ru: Вижу отлов или животное пропало после отлова, en: Witnessed a capture or an animal vanished after one, ka: ვხედავ დაჭერას ან ცხოველი გაქრა დაჭერის შემდეგ }
     services: [documentation, legal]
+
+# Districts used to group reports in the public summary. Only cities listed here
+# offer district buttons in the bot; elsewhere reports are counted per city.
+districts:
+  tbilisi:
+    mtatsminda: { ru: Мтацминда, en: Mtatsminda, ka: მთაწმინდა }
+    vake: { ru: Ваке, en: Vake, ka: ვაკე }
+    saburtalo: { ru: Сабуртало, en: Saburtalo, ka: საბურთალო }
+    krtsanisi: { ru: Крцаниси, en: Krtsanisi, ka: კრწანისი }
+    isani: { ru: Исани, en: Isani, ka: ისანი }
+    samgori: { ru: Самгори, en: Samgori, ka: სამგორი }
+    chughureti: { ru: Чугурети, en: Chughureti, ka: ჩუღურეთი }
+    didube: { ru: Дидубе, en: Didube, ka: დიდუბე }
+    nadzaladevi: { ru: Надзаладеви, en: Nadzaladevi, ka: ნაძალადევი }
+    gldani: { ru: Глдани, en: Gldani, ka: გლდანი }

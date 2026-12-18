@@ -1,0 +1,25 @@
+---
+import type { Lang, Labels } from '../lib/data';
+import type { Summary } from '../lib/summary';
+import { UI } from '../lib/i18n';
+
+interface Props { summary: Summary; labels: Labels & { districts?: Record<string, Record<string, Record<Lang, string>>> }; lang: Lang }
+const { summary, labels, lang } = Astro.props;
+const t = UI[lang];
+const district = (city: string, key: string) => labels.districts?.[city]?.[key]?.[lang] ?? key;
+---
+<section class="summary">
+  <h2>{t.summaryTitle}</h2>
+  <p class="small">{t.summaryNote.replace('{from}', summary.from).replace('{to}', summary.to).replace('{n}', String(summary.threshold))}</p>
+  <table>
+    <tbody>
+      {Object.entries(summary.cities).map(([city, c]) => (
+        <>
+          <tr class="city"><th>{labels.cities[city]?.[lang] ?? city}</th><td>{c.total}</td></tr>
+          {Object.entries(c.districts).map(([d, n]) => <tr><td>{district(city, d)}</td><td>{n}</td></tr>)}
+          {c.other > 0 && Object.keys(c.districts).length > 0 && <tr><td>{t.summaryOther}</td><td>{c.other}</td></tr>}
+        </>
+      ))}
+    </tbody>
+  </table>
+</section>
