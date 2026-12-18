@@ -23,6 +23,7 @@
 | საფრთხეების მოდელი და მონაცემთა წესები | [THREAT_MODEL](docs/en/THREAT_MODEL.md) | [THREAT_MODEL](docs/ru/THREAT_MODEL.md) | [THREAT_MODEL](docs/ka/THREAT_MODEL.md) |
 | როგორ მივიღოთ მონაწილეობა | [CONTRIBUTING](docs/en/CONTRIBUTING.md) | [CONTRIBUTING](docs/ru/CONTRIBUTING.md) | [CONTRIBUTING](docs/ka/CONTRIBUTING.md) |
 | განთავსება ავტორის გამჟღავნების გარეშე | [DEPLOY](docs/en/DEPLOY.md) | [DEPLOY](docs/ru/DEPLOY.md) | [DEPLOY](docs/ka/DEPLOY.md) |
+| განაცხადების შენახვა და დახურული პლატფორმა | [PLATFORM](docs/en/PLATFORM.md) | [PLATFORM](docs/ru/PLATFORM.md) | [PLATFORM](docs/ka/PLATFORM.md) |
 | მოწყვლადობის შეტყობინება | [SECURITY](SECURITY.md) | [SECURITY](SECURITY.md#русский) | [SECURITY](SECURITY.md#ქართული) |
 
 პროექტის ძირითადი ენა ინგლისურია: კოდი, კომენტარები, branch-ები, commit-ები და pull request-ები ინგლისურად იწერება. მომხმარებლისთვის განკუთვნილი ტექსტები და დოკუმენტაცია სამ ენაზეა.

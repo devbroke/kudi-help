@@ -21,6 +21,7 @@
 | Модель угроз и правила данных | [THREAT_MODEL](docs/en/THREAT_MODEL.md) | [THREAT_MODEL](docs/ru/THREAT_MODEL.md) | [THREAT_MODEL](docs/ka/THREAT_MODEL.md) |
 | Как участвовать | [CONTRIBUTING](docs/en/CONTRIBUTING.md) | [CONTRIBUTING](docs/ru/CONTRIBUTING.md) | [CONTRIBUTING](docs/ka/CONTRIBUTING.md) |
 | Развёртывание без раскрытия автора | [DEPLOY](docs/en/DEPLOY.md) | [DEPLOY](docs/ru/DEPLOY.md) | [DEPLOY](docs/ka/DEPLOY.md) |
+| Хранение заявок и закрытая платформа | [PLATFORM](docs/en/PLATFORM.md) | [PLATFORM](docs/ru/PLATFORM.md) | [PLATFORM](docs/ka/PLATFORM.md) |
 | Сообщить об уязвимости | [SECURITY](SECURITY.md) | [SECURITY](SECURITY.md#русский) | [SECURITY](SECURITY.md#ქართული) |
 
 Основной язык проекта английский: код, комментарии, ветки, коммиты и pull request'ы пишутся на нём. Тексты для пользователей и документация ведутся на трёх языках. Грузинские тексты остаются черновиком, пока их не вычитает носитель языка.
