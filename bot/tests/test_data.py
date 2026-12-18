@@ -44,3 +44,12 @@ def test_callback_data_fits_telegram_limit(d):
         len(f"R:ru:{s}:{c}:dog".encode()) for s in d.labels["situations"] for c in d.cities()
     )
     assert longest <= 64
+
+
+def test_every_city_has_a_map_centre(d):
+    import re
+    from pathlib import Path
+
+    map_ts = (Path(__file__).resolve().parents[2] / "site" / "src" / "lib" / "map.ts").read_text(encoding="utf-8")
+    centres = set(re.findall(r"^\s+(\w+): \[\d", map_ts, re.M))
+    assert set(d.labels["cities"]) - {"all"} <= centres

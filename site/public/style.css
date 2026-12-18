@@ -37,3 +37,10 @@ footer a { color:var(--muted); }
 .doclist a, article a { color:var(--accent); }
 article pre { background:#f2f0ea; padding:.75rem; border-radius:6px; overflow-x:auto; }
 article code { font-size:.9em; }
+.citymap { margin:1rem 0 0; }
+.citymap svg { width:100%; height:auto; max-height:360px; }
+.citymap .land { fill:#e9efe9; stroke:#b9c8bd; stroke-width:1.5; }
+.citymap .dot { fill:var(--accent); fill-opacity:.85; stroke:#fff; stroke-width:2; }
+.citymap a:hover .dot, .citymap a:focus .dot { fill-opacity:1; stroke:var(--fg); }
+.citymap .count { fill:#fff; font:600 14px system-ui, sans-serif; pointer-events:none; }
+.citymap .name { fill:var(--fg); font:13px system-ui, "Noto Sans Georgian", sans-serif; pointer-events:none; }
