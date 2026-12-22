@@ -8,7 +8,7 @@ Status: ✅ done · 🚧 in progress · ⏳ planned · 👤 needs a human decisi
 
 ## Phase 0. Preparation
 
-- 👤 Consult a Georgian lawyer: is a platform or bot an "organisation of obstruction"? Does open-source code by a foreigner fall under the grants law? Exact dates of the 2,000 GEL fine and the criminal article.
+- 👤 Consult a Georgian lawyer: is a platform or bot an "organisation of obstruction"? Do the grants and foreign-influence laws apply to an open-source project and its contributors? Exact dates of the 2,000 GEL fine and the criminal article.
 - 👤 Talk to 2–3 organisations (Catebi, D.O.G., Animal Project, Zero Strays) and get written consent for their cards.
 - ✅ Pseudonymous author infrastructure: separate GitHub account, commits in UTC without personal data.
 - ✅ Threat model and data rules ([THREAT_MODEL](THREAT_MODEL.md)).
