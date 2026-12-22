@@ -56,24 +56,25 @@ T = {
     "law": {
         "ru": (
             "<b>Что меняется</b> (справка, не юридическая консультация)\n"
-            "• до 1 января 2027 — регистрация и чип или бирка для собак и кошек с владельцем;\n"
-            "• 2 января или 2 февраля 2027 (источники расходятся) — штраф 2000 лари за помеху отлову, повторно — до 2 лет;\n"
-            "• 1 февраля 2027 — упрощённая эвтаназия после нападения, закрытые приюты;\n"
+            "• до 1 января 2027 — регистрация собак и кошек в единой базе;\n"
+            "• 2 января 2027 — штраф 2000 лари за помеху отлову на стерилизацию или вакцинацию, повторно — уголовное дело, до 2 лет;\n"
+            "• 1 февраля 2027 — новый госоператор, эвтаназия после неспровоцированного укуса, сведения из приютов только владельцу или опекуну;\n"
             "• 1 марта 2027 — опекаемые животные только на огороженной территории.\n\n"
-            "Если опекаете животное — зарегистрируйтесь опекуном в муниципалитете: только так можно будет узнать о нём в приюте."
+            "Если опекаете животное — зарегистрируйтесь опекуном через муниципалитет: только так можно будет узнать о нём в приюте. "
+            "Сверено с текстами на matsne.gov.ge, подробности на сайте."
         ),
         "en": (
             "<b>What changes</b> (summary, not legal advice)\n"
-            "• by 1 January 2027 — owned dogs and cats must be registered and chipped or tagged;\n"
-            "• 2 January or 2 February 2027 (sources differ) — 2,000 GEL fine for obstructing a capture, repeat up to 2 years;\n"
-            "• 1 February 2027 — simplified euthanasia after an attack, closed shelters;\n"
+            "• by 1 January 2027 — dogs and cats must be registered in the national database;\n"
+            "• 2 January 2027 — 2,000 GEL fine for obstructing a capture for neutering or vaccination, a repeat is a crime, up to 2 years;\n"
+            "• 1 February 2027 — new state operator, euthanasia after an unprovoked bite, shelter records only for the owner or guardian;\n"
             "• 1 March 2027 — animals under guardianship must live in a fenced area.\n\n"
             "If you care for an animal, register as its guardian with the municipality: only then can you get information about it from a shelter."
         ),
         "ka": (
             "<b>რა იცვლება</b> (არ არის იურიდიული კონსულტაცია)\n"
             "• 2027 წლის 1 იანვრამდე — რეგისტრაცია და ჩიპი ან ყურის ნიშანი;\n"
-            "• 2027 წლის 2 იანვარი ან 2 თებერვალი — 2000 ლარიანი ჯარიმა დაჭერისთვის ხელის შეშლისთვის;\n"
+            "• 2027 წლის 2 იანვარი — 2 000 ლარიანი ჯარიმა დაჭერისთვის ხელის შეშლისთვის;\n"
             "• 2027 წლის 1 თებერვალი — გამარტივებული ევთანაზია;\n"
             "• 2027 წლის 1 მარტი — მეურვეობის ქვეშ მყოფი ცხოველები მხოლოდ შემოღობილ ტერიტორიაზე."
         ),
